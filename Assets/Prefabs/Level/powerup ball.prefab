@@ -112,8 +112,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 1.78
-  m_Center: {x: 0, y: 0, z: -1}
+  m_Radius: 1
+  m_Center: {x: 0, y: 0, z: -0.65}
 --- !u!114 &4172973391431546056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,15 +157,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalScale.x
-      value: 6.468267
+      value: 3.61
       objectReference: {fileID: 0}
     - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalScale.y
-      value: 6.468267
+      value: 3.61
       objectReference: {fileID: 0}
     - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalScale.z
-      value: 6.468267
+      value: 3.61
       objectReference: {fileID: 0}
     - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalPosition.x
@@ -206,6 +206,10 @@ PrefabInstance:
     - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 593797514194643991, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3851916168682839501, guid: 0652dff89cb4bda479553003d39b1d54, type: 3}
       propertyPath: m_LocalPosition.y
