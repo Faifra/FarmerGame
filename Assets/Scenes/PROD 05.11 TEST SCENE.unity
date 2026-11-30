@@ -2381,7 +2381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1032703039311401411, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
       propertyPath: m_LocalPosition.x
@@ -47896,6 +47896,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 21.21
       objectReference: {fileID: 0}
+    - target: {fileID: 7196024799814672568, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: sniperScope
+      value: 
+      objectReference: {fileID: 1690120161}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[0]'
       value: 
@@ -71841,6 +71845,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35635fc9b2a8ec345b6c357f5b35167b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SniperUpgradeScript
+--- !u!114 &1690120161 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5490405055722965011, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690120156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31fd4e975da6f0d42829cf9db2189ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SniperScopeScript
 --- !u!1 &1693762982
 GameObject:
   m_ObjectHideFlags: 0
