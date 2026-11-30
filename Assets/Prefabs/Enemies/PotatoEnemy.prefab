@@ -80,6 +80,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   maxFollowers: 4
   followerCount: 0
+  healthScript: {fileID: -3218170613008273962}
 --- !u!114 &-3218170613008273962
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -99,6 +100,8 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 4433702172842913414}
   enemyType: 3
+  animator: {fileID: 6132044137381761766}
+  deathAnimDuration: 2.5
   currentHealth: 0
 --- !u!114 &6552686666106613851
 MonoBehaviour:
@@ -134,7 +137,7 @@ MonoBehaviour:
   flankDistance: 8
   flankAngleVariation: 20
   flankDistanceVariation: 1.5
-  animator: {fileID: 2992543675761264127}
+  animator: {fileID: 6132044137381761766}
   goal: {fileID: 0}
   increaseSpeedRange: 50
 --- !u!195 &8730977210630367678

@@ -5226,6 +5226,8 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 8763984447735584}
   enemyType: 0
+  animator: {fileID: 1869131043619997354}
+  deathAnimDuration: 2
   currentHealth: 0
 --- !u!114 &1351186636298356341
 MonoBehaviour:
@@ -5261,7 +5263,7 @@ MonoBehaviour:
   flankDistance: 8
   flankAngleVariation: 20
   flankDistanceVariation: 1.5
-  animator: {fileID: 0}
+  animator: {fileID: 1869131043619997354}
   goal: {fileID: 0}
   increaseSpeedRange: 50
 --- !u!114 &7704197567055368873

@@ -31,6 +31,8 @@ public class BossUIHelperScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (healthScript.IsDead) return;
+
         bossText.text = healthScript.Type.ToString(); //enemy.name;
         bossHPBar.maxValue = healthScript.MaxHealth; //health.MaxHealth;
         bossHPBar.value = healthScript.CurrentHealth();
