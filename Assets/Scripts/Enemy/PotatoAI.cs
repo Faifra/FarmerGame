@@ -6,6 +6,8 @@ public class PotatoAI : MonoBehaviour
 
     [SerializeField] private int followerCount = 0;
 
+    [SerializeField] private EnemyHealthScript healthScript;
+
     public bool HasAvailableSlots => followerCount < maxFollowers;
     void Start()
     {
@@ -15,12 +17,15 @@ public class PotatoAI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (healthScript.IsDead)
+        {
+            followerCount = 0;
+        }
     }
 
     public bool TryRecruit()
     {
-        if (followerCount >= maxFollowers)
+        if (followerCount >= maxFollowers || healthScript.IsDead)
             return false;
 
         followerCount++;
