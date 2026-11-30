@@ -32,6 +32,10 @@ public abstract class EnemyHealthScript : MonoBehaviour
     [Header("Enemy Information")]
     [SerializeField] private EnemyType enemyType;
 
+    [Header("Anim")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private float deathAnimDuration = 2f;
+
     public EnemyType Type => enemyType;
     public int MaxHealth
     {
@@ -230,6 +234,14 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
         isDead = true;
 
+        if (moveTo != null)
+        {
+            moveTo.StopMovementOverride();
+            moveTo.enabled = false;
+        }
+
+        UpdateDeathAnimation();
+
         if (rootedWallPrefab != null)
         {
             GameObject wallObject = Instantiate(rootedWallPrefab, transform.position, Quaternion.Euler(0f, transform.eulerAngles.y, 0f));
@@ -255,7 +267,19 @@ public abstract class EnemyHealthScript : MonoBehaviour
             GetComponent<BossUIHelperScript>().RemoveHealthBar();
         }
 
-        Destroy(gameObject);
+        Destroy(gameObject, animator != null ? deathAnimDuration : 0f);
+    }
+
+    private void UpdateDeathAnimation()
+    {
+        if (animator == null)
+        {
+            Debug.Log("animator is null");
+            return;
+        }
+
+        animator.SetBool("die", true);
+        Debug.Log("Die parameter: " + animator.GetBool("die"));
     }
 
     public int CurrentHealth()

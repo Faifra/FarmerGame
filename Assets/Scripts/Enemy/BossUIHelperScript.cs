@@ -43,6 +43,8 @@ public class BossUIHelperScript : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (healthScript.IsDead) return;
+
         if (bossBarUIObject == null || healthScript == null || playerCamera == null || collectionRect == null)
             return;
 
