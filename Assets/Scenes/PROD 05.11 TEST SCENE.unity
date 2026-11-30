@@ -119,6 +119,21 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &260225379 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5405579229288959034, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &282639755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2179355976637075299, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &301256007 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 866146982299467135, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &365998596
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,10 +170,25 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4414244375853896594, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
   m_PrefabInstance: {fileID: 4849156272289906762}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &488027011 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 560526940225431160, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &544976426 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8674885250339202490, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
   m_PrefabInstance: {fileID: 4849156272289906762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &581697592 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9148969575781869083, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &647393350 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 827211160933588344, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &658591891 stripped
 MonoBehaviour:
@@ -186,6 +216,16 @@ MonoBehaviour:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7041438120121984884, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
   m_PrefabInstance: {fileID: 4849156272289906762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &943725372 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1508755116454740184, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &979875054 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1057268864680811680, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1028557954 stripped
 MonoBehaviour:
@@ -274,6 +314,18 @@ PrefabInstance:
       propertyPath: pendingText
       value: 
       objectReference: {fileID: 1098461791}
+    - target: {fileID: 5414414110882789466, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414414110882789466, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.904
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414414110882789466, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 15.54
+      objectReference: {fileID: 0}
     - target: {fileID: 5938448346459866659, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: upgradeMenu
       value: 
@@ -286,6 +338,94 @@ PrefabInstance:
       propertyPath: interactionPrompt
       value: 
       objectReference: {fileID: 1028557954}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 488027011}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 260225379}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1690120156}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 647393350}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[4]'
+      value: 
+      objectReference: {fileID: 979875054}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[5]'
+      value: 
+      objectReference: {fileID: 301256007}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[6]'
+      value: 
+      objectReference: {fileID: 282639755}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[8]'
+      value: 
+      objectReference: {fileID: 1677338505}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[9]'
+      value: 
+      objectReference: {fileID: 581697592}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[10]'
+      value: 
+      objectReference: {fileID: 1899784013}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[11]'
+      value: 
+      objectReference: {fileID: 2114141476}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[12]'
+      value: 
+      objectReference: {fileID: 1455212650}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weapons.Array.data[13]'
+      value: 
+      objectReference: {fileID: 943725372}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: weaponOwnership.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[3]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[4]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[5]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[6]'
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[7]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'weaponOwnership.Array.data[8]'
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -322,6 +462,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1455212650 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 531575092330475615, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1677338505 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5268907304632853130, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1690120156 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 263064433614677235, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1890119376 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4738454590445619161, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
@@ -333,6 +488,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &1899784013 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1173874783800451189, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1905538846 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
@@ -366,6 +526,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4023225ca04fa3c43aad81cda9643015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeMenuScript
+--- !u!1 &2114141476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2284634759156897975, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4849156272289906762
 PrefabInstance:
   m_ObjectHideFlags: 0
