@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: -768668560543140595}
   - component: {fileID: -529690588637986179}
   - component: {fileID: 8572654886851399685}
+  - component: {fileID: 3611970352668413490}
   m_Layer: 6
   m_Name: PotatoEnemy
   m_TagString: BossBarCollection
