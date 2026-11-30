@@ -573,7 +573,7 @@ public class PlayerWeaponsScript : MonoBehaviour
         {
             trapPlacement.StartPlacement(magnifyingGlassTrapPrefab);
         }
-        else if (trap is SprinklerTrapScript &&  sprinklerTrapCount > 0)
+        else if (trap is SprinklerTrapScript && sprinklerTrapCount > 0)
         {
             trapPlacement.StartPlacement(sprinklerTrapPrefab);
         }

@@ -487,7 +487,7 @@ public class RangedWeaponScript : WeaponScript
             projectile.Initialize(sniperWeapon, sniperWeapon && sniperUpgrades != null && sniperUpgrades.RicochetShot);
 
             Rigidbody projectileBody = projectile.GetComponent<Rigidbody>();
-            
+
             if (projectileBody != null)
                 projectileBody.linearVelocity = direction * muzzleVelocity;
         }
