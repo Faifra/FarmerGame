@@ -5039,6 +5039,7 @@ GameObject:
   - component: {fileID: 7704197567055368873}
   - component: {fileID: -3414131078223760326}
   - component: {fileID: 6077987360179233511}
+  - component: {fileID: 5235577149896662540}
   m_Layer: 6
   m_Name: WheatEnemy
   m_TagString: BossBarCollection
