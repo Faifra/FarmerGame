@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Manages enemy health, damage feedback, knockback, and death.
@@ -43,6 +44,9 @@ public abstract class EnemyHealthScript : MonoBehaviour
         set => maxHealth = value;
     }
 
+    // Check if its tutorial level
+    [SerializeField] private bool isTutorial = false;
+
     // Current health shared with derived enemy classes
     [SerializeField] protected int currentHealth;
 
@@ -52,6 +56,7 @@ public abstract class EnemyHealthScript : MonoBehaviour
     private EnemyDropsScript dropsScript;
     private int bonusDropsOnDeath;
     private WaveManager waveManager;
+    private TutorialWaveManager tutorialWaveManager;
     protected MoveTo moveTo;
 
     // Tracks death state and any active knockback coroutine.
@@ -64,9 +69,12 @@ public abstract class EnemyHealthScript : MonoBehaviour
     // Initializes health and caches component references.
     protected virtual void Start()
     {
+        isTutorial = SceneManager.GetActiveScene().name == "Tutorial";
+        
         currentHealth = maxHealth;
         dropsScript = GetComponent<EnemyDropsScript>();
         waveManager = FindFirstObjectByType<WaveManager>();
+        tutorialWaveManager = FindFirstObjectByType<TutorialWaveManager>();
         moveTo = GetComponent<MoveTo>();
     }
 
@@ -220,7 +228,7 @@ public abstract class EnemyHealthScript : MonoBehaviour
         currentHealth -= finalDamage;
 
         ShowDamageNumber(finalDamage);
-        Debug.Log($"current health: {currentHealth}");
+        //Debug.Log($"current health: {currentHealth}");
 
         if (currentHealth <= 0)
             Die();
@@ -260,6 +268,11 @@ public abstract class EnemyHealthScript : MonoBehaviour
         if (waveManager != null)
         {
             waveManager.EnemyDied();
+        }
+
+        if (tutorialWaveManager != null)
+        {
+            tutorialWaveManager.EnemyDied();
         }
 
         if (GetComponent<BossUIHelperScript>())

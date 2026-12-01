@@ -1,23 +1,29 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class flagScript : MonoBehaviour
 {
     [SerializeField] GameObject flag;
-    [SerializeField] GameObject waveManagerGO;
     [SerializeField] bool isPrepPhase = true;
     [SerializeField] float bottomFlag;
     [SerializeField] float topFlag;
     [SerializeField] float flagSpeed;
+    [SerializeField] GameObject waveManagerGO;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private bool isTutorial = false;
+
+
     void Start()
     {
+        isTutorial = SceneManager.GetActiveScene().name == "Tutorial";
     }
 
     // Update is called once per frame
     void Update()
     {
-        isPrepPhase = waveManagerGO.GetComponent<WaveManager>().IsPrepPhase;
+        isPrepPhase = isTutorial ? 
+            waveManagerGO.GetComponent<TutorialWaveManager>().IsPrepPhase
+            : waveManagerGO.GetComponent<WaveManager>().IsPrepPhase;
         float targetY = isPrepPhase ? bottomFlag : topFlag;
 
         Vector3 pos = flag.transform.localPosition;

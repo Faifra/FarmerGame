@@ -5039,7 +5039,6 @@ GameObject:
   - component: {fileID: 7704197567055368873}
   - component: {fileID: -3414131078223760326}
   - component: {fileID: 6077987360179233511}
-  - component: {fileID: 5235577149896662540}
   m_Layer: 6
   m_Name: WheatEnemy
   m_TagString: BossBarCollection
@@ -5226,7 +5225,7 @@ MonoBehaviour:
   damageNumberHeight: 1
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 8763984447735584}
-  enemyType: 0
+  enemyType: 2
   animator: {fileID: 1869131043619997354}
   deathAnimDuration: 2
   currentHealth: 0
