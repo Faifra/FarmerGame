@@ -409,7 +409,7 @@ public class MoveTo : MonoBehaviour
         if (animator == null || agent == null) return; //if animator or navmesh agent is null, return
 
         float moveSpeed = agent.velocity.magnitude; //get the enemy's movement speed
-        Debug.Log($"updating movement animation. speed: {moveSpeed}");
+        //Debug.Log($"updating movement animation. speed: {moveSpeed}");
 
         animator.SetFloat("speed", moveSpeed); //update speed parameter in the animationcontroller.
     }
