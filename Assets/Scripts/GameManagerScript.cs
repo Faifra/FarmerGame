@@ -77,7 +77,7 @@ public class GameManagerScript : MonoBehaviour
             if (upgradeManager != null)
                 upgradeManager.ResetUpgrades();
 
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("Main");
         }
 
         if (isStunned)
