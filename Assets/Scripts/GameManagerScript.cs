@@ -78,6 +78,8 @@ public class GameManagerScript : MonoBehaviour
                 upgradeManager.ResetUpgrades();
 
             SceneManager.LoadScene("Main");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         if (isStunned)

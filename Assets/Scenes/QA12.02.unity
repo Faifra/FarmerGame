@@ -92561,6 +92561,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8975492086203649253}
     - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: waves.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: availableEnemies.Array.size
       value: 7
       objectReference: {fileID: 0}
@@ -92759,6 +92763,7 @@ PrefabInstance:
     - {fileID: 8892946807598240313, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     - {fileID: 8030856221181517215, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     - {fileID: 6660640374382297898, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+    - {fileID: 5319075409892921073, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1500842150336309545, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       insertIndex: 3
