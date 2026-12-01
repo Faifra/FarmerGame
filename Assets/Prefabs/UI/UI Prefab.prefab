@@ -31019,6 +31019,110 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &3151430866095907229
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3228519728673607244}
+  - component: {fileID: 3717072353209007034}
+  - component: {fileID: 6731993807782109564}
+  - component: {fileID: 5259117421763489440}
+  m_Layer: 5
+  m_Name: GameFinishedMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3228519728673607244
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151430866095907229}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.9630819, y: 0.9630819, z: 0.9630819}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4892836313339202694}
+  - {fileID: 5805360031732634289}
+  m_Father: {fileID: 3614741336926475277}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000061035156, y: 0.000030517578}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3717072353209007034
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151430866095907229}
+  m_CullTransparentMesh: 1
+--- !u!114 &6731993807782109564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151430866095907229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5259117421763489440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3151430866095907229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 1
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &3153860815596191188
 GameObject:
   m_ObjectHideFlags: 0
@@ -42651,6 +42755,151 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &4473414286231625667
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5805360031732634289}
+  - component: {fileID: 5491280791467048139}
+  - component: {fileID: 9211585932814126280}
+  - component: {fileID: 2600280474249419517}
+  m_Layer: 5
+  m_Name: Exit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5805360031732634289
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4473414286231625667}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.03833, y: 1.03833, z: 1.03833}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7926320175547649988}
+  m_Father: {fileID: 3228519728673607244}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 160, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5491280791467048139
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4473414286231625667}
+  m_CullTransparentMesh: 1
+--- !u!114 &9211585932814126280
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4473414286231625667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2600280474249419517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4473414286231625667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 9211585932814126280}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
+        m_MethodName: MainMenuLOL
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Main
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4486811814876876751
 GameObject:
   m_ObjectHideFlags: 0
@@ -53759,6 +54008,143 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5627652958005431499
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7926320175547649988}
+  - component: {fileID: 4800567444524447588}
+  - component: {fileID: 1248354060513402662}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7926320175547649988
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5627652958005431499}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5805360031732634289}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &4800567444524447588
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5627652958005431499}
+  m_CullTransparentMesh: 1
+--- !u!114 &1248354060513402662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5627652958005431499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: EXIT
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281479730
+  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &5633415154653138392
 GameObject:
   m_ObjectHideFlags: 0
@@ -61801,6 +62187,143 @@ MonoBehaviour:
   m_EffectColor: {r: 0.8980392, g: 0.72156864, b: 0.36078432, a: 1}
   m_EffectDistance: {x: 2, y: -2}
   m_UseGraphicAlpha: 1
+--- !u!1 &6364707649582629336
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8455071470925452326}
+  - component: {fileID: 8126294516904337743}
+  - component: {fileID: 2471540102963077355}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8455071470925452326
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6364707649582629336}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4892836313339202694}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8126294516904337743
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6364707649582629336}
+  m_CullTransparentMesh: 1
+--- !u!114 &2471540102963077355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6364707649582629336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: KEEP PLAYING
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281479730
+  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 24
+  m_fontSizeBase: 24
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &6368489631875047104
 GameObject:
   m_ObjectHideFlags: 0
@@ -74649,6 +75172,139 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &7481900494620226012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4892836313339202694}
+  - component: {fileID: 8055655088351659307}
+  - component: {fileID: 3680168976997515255}
+  - component: {fileID: 2259200164731795913}
+  m_Layer: 5
+  m_Name: ContinuePlaying
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4892836313339202694
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7481900494620226012}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.03833, y: 1.03833, z: 1.03833}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8455071470925452326}
+  m_Father: {fileID: 3228519728673607244}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 160, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8055655088351659307
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7481900494620226012}
+  m_CullTransparentMesh: 1
+--- !u!114 &3680168976997515255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7481900494620226012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2259200164731795913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7481900494620226012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3680168976997515255}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: GameManagerScript, Assembly-CSharp
+        m_MethodName: ContinuePlayingInfinitely
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7483574164551990467
 GameObject:
   m_ObjectHideFlags: 0
@@ -88003,6 +88659,7 @@ RectTransform:
   - {fileID: 6373639634094600660}
   - {fileID: 3034848685004896229}
   - {fileID: 6399937272695369091}
+  - {fileID: 3228519728673607244}
   m_Father: {fileID: 8440452079654829132}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -88088,229 +88745,331 @@ MonoBehaviour:
   hotbarUI: {fileID: 5006880296385358951}
   ammoTextUI: {fileID: 215742525327761804}
   upgradeMenu: {fileID: 2432233772508755747}
-  purchaseTrapsTabButton: {fileID: 1269131533112244683}
-  upgradeTrapsTabButton: {fileID: 9094275523110857769}
-  upgradeWeaponsTabButton: {fileID: 5567434714967084698}
-  purchaseTrapsPanel: {fileID: 4751206054441158494}
-  upgradeTrapsPanel: {fileID: 350915402072732175}
-  upgradeWeaponsPanel: {fileID: 8210393286164144253}
-  selectedTabColor: {r: 1.83, g: 1.21, b: 0.54, a: 1}
-  normalTabColor: {r: 0.52, g: 0.7, b: 0.79, a: 1}
-  basicSprayOutline: {fileID: 1527164055619762113}
-  shotgunSprayOutline: {fileID: 5100703049510966818}
-  pitchforkOutline: {fileID: 861910722957513470}
-  scytheOutline: {fileID: 4571268115469427691}
-  grappleOutline: {fileID: 7228336479465919652}
-  sniperOutline: {fileID: 7233605850524109650}
-  waterBalloonOutline: {fileID: 599196453232861407}
-  milkChurnOutline: {fileID: 2937614930456559175}
-  restorativeGasOutline: {fileID: 7116521002508763007}
-  launchTrapOutline: {fileID: 2986230572170990148}
-  pullTrapOutline: {fileID: 5180793869819257749}
-  beehiveTrapOutline: {fileID: 347018196662273537}
-  sprinklerTrapOutline: {fileID: 8308989446036632717}
-  magnifyingGlassTrapOutline: {fileID: 2645586738072579808}
+  tabs:
+    purchaseWeaponsButton: {fileID: 0}
+    purchaseTrapsButton: {fileID: 0}
+    upgradeTrapsButton: {fileID: 0}
+    upgradeWeaponsButton: {fileID: 0}
+    purchaseWeaponsPanel: {fileID: 0}
+    purchaseTrapsPanel: {fileID: 0}
+    upgradeTrapsPanel: {fileID: 0}
+    upgradeWeaponsPanel: {fileID: 0}
+    selectedColor: {r: 0.7176471, g: 0.4745098, b: 0.21176471, a: 1}
+    normalColor: {r: 0.20392157, g: 0.27450982, b: 0.30980393, a: 1}
   playerResources: {fileID: 0}
   playerLook: {fileID: 0}
   playerWeapons: {fileID: 0}
   upgradeManager: {fileID: 0}
-  launchTrapCost: 10
-  launchTrapButton: {fileID: 3507067892752197654}
-  launchTrapCostText: {fileID: 2902018938946382065}
-  pullTrapCost: 5
-  pullTrapButton: {fileID: 1142443237335532375}
-  pullTrapCostText: {fileID: 5746427040690816691}
-  beehiveTrapCost: 25
-  beehiveTrapButton: {fileID: 6104783236177659752}
-  beehiveTrapCostText: {fileID: 2713534756330601745}
-  magnifyingGlassTrapCost: 30
-  magnifyingGlassTrapButton: {fileID: 5136189291994120170}
-  magnifyingGlassTrapCostText: {fileID: 7132623335970130212}
-  sprinklerTrapCost: 20
-  sprinklerTrapButton: {fileID: 1472508717974827607}
-  sprinklerTrapCostText: {fileID: 1776588097448113948}
-  basicSprayUpgradePanel: {fileID: 4132128735619611739}
-  basicSprayNameText: {fileID: 3604714373108063395}
-  basicSprayDescriptionText: {fileID: 7686561168739195670}
-  shotgunSprayUpgradePanel: {fileID: 7864616848454568211}
-  shotgunSprayNameText: {fileID: 8178392883968796988}
-  shotgunSprayDescriptionText: {fileID: 4619460132599764457}
-  pitchforkUpgradePanel: {fileID: 6483935387507535241}
-  pitchforkNameText: {fileID: 247409497760351912}
-  pitchforkDescriptionText: {fileID: 5681920616386649562}
-  scytheUpgradePanel: {fileID: 515352133347668550}
-  scytheNameText: {fileID: 6462542625369218247}
-  scytheDescriptionText: {fileID: 7051616921895953402}
-  grappleUpgradePanel: {fileID: 3460216316473857385}
-  grappleNameText: {fileID: 5662996871642652904}
-  grappleDescriptionText: {fileID: 5006673357945129680}
-  sniperUpgradePanel: {fileID: 3273513380504941910}
-  sniperNameText: {fileID: 6735452474291458420}
-  sniperDescriptionText: {fileID: 3545651017178709112}
-  waterBalloonUpgradePanel: {fileID: 1846240890463329650}
-  waterBalloonNameText: {fileID: 8839770856286786496}
-  waterBalloonDescriptionText: {fileID: 808739534797082207}
-  milkChurnUpgradePanel: {fileID: 3718515863905331664}
-  milkChurnNameText: {fileID: 254816536370844802}
-  milkChurnDescriptionText: {fileID: 7233719272682091747}
-  restorativeGasUpgradePanel: {fileID: 2672867391339325122}
-  restorativeGasNameText: {fileID: 666970665084758589}
-  restorativeGasDescriptionText: {fileID: 1780264658503358271}
-  improvedSprayCost: 20
-  improvedSprayButton: {fileID: 8886015028236707595}
-  improvedSprayCostText: {fileID: 2046766734098345799}
-  maximumHealthDamageCost: 15
-  maximumHealthDamageButton: {fileID: 1554276672226153941}
-  maximumHealthDamageCostText: {fileID: 6687733028363980611}
-  knockbackCost: 20
-  knockbackButton: {fileID: 674604342464407351}
-  knockbackCostText: {fileID: 1435208613340494197}
-  doubleBurstCost: 30
-  doubleBurstButton: {fileID: 4548459849781858899}
-  doubleBurstCostText: {fileID: 8035117454158830650}
-  fasterReloadCost: 15
-  fasterReloadButton: {fileID: 718135409558720642}
-  fasterReloadCostText: {fileID: 2934326461323351225}
-  closeRangeDamageCost: 25
-  closeRangeDamageButton: {fileID: 2229318438046065732}
-  closeRangeDamageCostText: {fileID: 5489326286017068562}
-  pitchforkBonusDamageCost: 20
-  pitchforkBonusDamageButton: {fileID: 2929073246109004046}
-  pitchforkBonusDamageCostText: {fileID: 290867777052297925}
-  pitchforkEnemySlowdownCost: 15
-  pitchforkEnemySlowdownButton: {fileID: 3375112340833042131}
-  pitchforkEnemySlowdownCostText: {fileID: 329166362052219403}
-  pitchforkBonusDropsCost: 15
-  pitchforkBonusDropsButton: {fileID: 7038242949363385653}
-  pitchforkBonusDropsCostText: {fileID: 7110488984518501075}
-  scytheRadiusCost: 10
-  scytheRadiusButton: {fileID: 7320925064427803683}
-  scytheRadiusCostText: {fileID: 7422636173483883847}
-  scytheAttackSpeedCost: 15
-  scytheAttackSpeedButton: {fileID: 3448160769231417446}
-  scytheAttackSpeedCostText: {fileID: 6899445974141016218}
-  scytheHealthOnKillCost: 30
-  scytheHealthOnKillButton: {fileID: 7314559139261848545}
-  scytheHealthOnKillCostText: {fileID: 4863941018375468262}
-  grappleSpeedCost: 15
-  grappleSpeedButton: {fileID: 3506439690112137942}
-  grappleSpeedCostText: {fileID: 1710173654004463190}
-  grappleEnemyVulnerabilityCost: 25
-  grappleEnemyVulnerabilityButton: {fileID: 6813446441586210244}
-  grappleEnemyVulnerabilityCostText: {fileID: 8033809491036208235}
-  grappleHealthAndSpeedOnKillCost: 20
-  grappleHealthAndSpeedOnKillButton: {fileID: 7245635748874251871}
-  grappleHealthAndSpeedOnKillCostText: {fileID: 3951943268658575035}
-  sniperFasterReloadCost: 20
-  sniperFasterReloadButton: {fileID: 7431334429698341687}
-  sniperFasterReloadCostText: {fileID: 2038903593385149319}
-  sniperExposeWeakpointsCost: 50
-  sniperExposeWeakpointsButton: {fileID: 8081202838368738417}
-  sniperExposeWeakpointsCostText: {fileID: 7607331047787041358}
-  sniperRicochetShotCost: 35
-  sniperRicochetShotButton: {fileID: 3814926848162758537}
-  sniperRicochetShotCostText: {fileID: 2404062209324134097}
-  balloonExpandedSplashCost: 20
-  balloonExpandedSplashButton: {fileID: 1301457120953877521}
-  balloonExpandedSplashCostText: {fileID: 5422819632965763178}
-  balloonRubberizedBalloonCost: 25
-  balloonRubberizedBalloonButton: {fileID: 6748198040490042513}
-  balloonRubberizedBalloonCostText: {fileID: 1716455233916484348}
-  balloonConcussiveAftershockCost: 25
-  balloonConcussiveAftershockButton: {fileID: 8846318556516471763}
-  balloonConcussiveAftershockCostText: {fileID: 5245350053505366849}
-  milkChurnFasterReloadCost: 15
-  milkChurnFasterReloadButton: {fileID: 9013207837028609410}
-  milkChurnFasterReloadCostText: {fileID: 9151847806849272950}
-  milkChurnLargerSplatterCost: 20
-  milkChurnLargerSplatterButton: {fileID: 1135276817082406760}
-  milkChurnLargerSplatterCostText: {fileID: 706516202271814227}
-  milkChurnUnstableMixtureCost: 25
-  milkChurnUnstableMixtureButton: {fileID: 4102140615811437448}
-  milkChurnUnstableMixtureCostText: {fileID: 8517239131790427350}
-  restorativeGasExpandedCanisterCost: 25
-  restorativeGasExpandedCanisterButton: {fileID: 5310705904321688723}
-  restorativeGasExpandedCanisterCostText: {fileID: 6414635823797353176}
-  restorativeGasFasterReloadCost: 20
-  restorativeGasFasterReloadButton: {fileID: 1822398009758202924}
-  restorativeGasFasterReloadCostText: {fileID: 5640817095027282525}
-  restorativeGasLingeringTonicCost: 30
-  restorativeGasLingeringTonicButton: {fileID: 1555666017928551930}
-  restorativeGasLingeringTonicCostText: {fileID: 4365234233796338273}
-  launchTrapUpgradePanel: {fileID: 7044011123548012608}
-  launchTrapNameText: {fileID: 3145218253435303119}
-  launchTrapDescriptionText: {fileID: 7205696976958854278}
-  pullTrapUpgradePanel: {fileID: 7608626870595938592}
-  pullTrapNameText: {fileID: 6280273659563538186}
-  pullTrapDescriptionText: {fileID: 2519548960096782192}
-  beehiveTrapUpgradePanel: {fileID: 9215020395329920557}
-  beehiveTrapNameText: {fileID: 7312552301635177830}
-  beehiveTrapDescriptionText: {fileID: 7956237929660694311}
-  sprinklerTrapUpgradePanel: {fileID: 680071697132524282}
-  sprinklerTrapNameText: {fileID: 8004830344617208054}
-  sprinklerTrapDescriptionText: {fileID: 30848210937204440}
-  magnifyingGlassTrapUpgradePanel: {fileID: 6338062370854119929}
-  magnifyingGlassTrapNameText: {fileID: 524055431695677061}
-  magnifyingGlassTrapDescriptionText: {fileID: 6916944595459403912}
-  launchTrapHighForceLaunchCost: 15
-  launchTrapHighForceLaunchButton: {fileID: 7570065956915635831}
-  launchTrapHighForceLaunchCostText: {fileID: 7762821986999458673}
-  launchTrapConcussiveExhaustCost: 20
-  launchTrapConcussiveExhaustButton: {fileID: 551149796800948413}
-  launchTrapConcussiveExhaustCostText: {fileID: 725920157998025463}
-  launchTrapDoubleTriggerCost: 30
-  launchTrapDoubleTriggerButton: {fileID: 62102466883458167}
-  launchTrapDoubleTriggerCostText: {fileID: 474817828770580876}
-  pullTrapExpandedVacuumCost: 15
-  pullTrapExpandedVacuumButton: {fileID: 1036334338677382299}
-  pullTrapExpandedVacuumCostText: {fileID: 7618899427186047068}
-  pullTrapExtendedReachCost: 15
-  pullTrapExtendedReachButton: {fileID: 5033929292043410484}
-  pullTrapExtendedReachCostText: {fileID: 8749040194307341900}
-  pullTrapForcefulLaunchCost: 15
-  pullTrapForcefulLaunchButton: {fileID: 1588249583040530314}
-  pullTrapForcefulLaunchCostText: {fileID: 7568251709877859937}
-  beehiveTrapExpandedColonyCost: 25
-  beehiveTrapExpandedColonyButton: {fileID: 7012627766465120248}
-  beehiveTrapExpandedColonyCostText: {fileID: 754115382871750477}
-  beehiveTrapFrenziedSwarmCost: 15
-  beehiveTrapFrenziedSwarmButton: {fileID: 1826727646443362163}
-  beehiveTrapFrenziedSwarmCostText: {fileID: 715807184576491836}
-  beehiveTrapSwarmReplicationCost: 25
-  beehiveTrapSwarmReplicationButton: {fileID: 3058962372137652147}
-  beehiveTrapSwarmReplicationCostText: {fileID: 4084518384213053477}
-  sprinklerTrapPressurizedSprayCost: 15
-  sprinklerTrapPressurizedSprayButton: {fileID: 7767482991793373343}
-  sprinklerTrapPressurizedSprayCostText: {fileID: 6626667656340362731}
-  sprinklerTrapRapidRotationCost: 20
-  sprinklerTrapRapidRotationButton: {fileID: 1228791250959904712}
-  sprinklerTrapRapidRotationCostText: {fileID: 8525149513118745461}
-  sprinklerTrapReinforcedBarriersCost: 20
-  sprinklerTrapReinforcedBarriersButton: {fileID: 5324908123226072953}
-  sprinklerTrapReinforcedBarriersCostText: {fileID: 4378146225352303757}
-  magnifyingGlassTrapFocusedSunlightCost: 20
-  magnifyingGlassTrapFocusedSunlightButton: {fileID: 2934567794308099306}
-  magnifyingGlassTrapFocusedSunlightCostText: {fileID: 4014710570514555247}
-  magnifyingGlassTrapIntensifiedHeatCost: 20
-  magnifyingGlassTrapIntensifiedHeatButton: {fileID: 7635824375235219950}
-  magnifyingGlassTrapIntensifiedHeatCostText: {fileID: 4888046902190928710}
-  magnifyingGlassTrapRefractedBeamCost: 25
-  magnifyingGlassTrapRefractedBeamButton: {fileID: 7968085770949322586}
-  magnifyingGlassTrapRefractedBeamCostText: {fileID: 7560330496378515162}
-  basicSprayUpgrade: {fileID: 0}
-  shotgunSprayUpgrade: {fileID: 0}
-  pitchforkUpgrade: {fileID: 0}
-  scytheUpgrade: {fileID: 0}
-  grappleUpgrade: {fileID: 0}
-  sniperUpgrade: {fileID: 0}
-  waterBalloonUpgrade: {fileID: 0}
-  restorativeGasUpgrade: {fileID: 0}
-  milkChurnUpgrade: {fileID: 0}
-  launchTrapUpgrade: {fileID: 0}
-  pullTrapUpgrade: {fileID: -3091547525791502759, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-  beehiveTrapUpgrade: {fileID: 0}
-  sprinklerUpgrade: {fileID: 0}
-  magnifyingGlassTrapUpgrade: {fileID: 0}
+  trapPurchases:
+    launch:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    pull:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    beehive:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    magnifyingGlass:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    sprinkler:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  weaponPurchases:
+    basicSpray:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    shotgunSpray:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    pitchfork:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    scythe:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    grapple:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    sniper:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    waterBalloon:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    milkChurn:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    restorativeGas:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  basicSpray:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  shotgunSpray:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  pitchfork:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  scythe:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  grapple:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  sniper:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  waterBalloon:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  milkChurn:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  restorativeGas:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  launchTrap:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  pullTrap:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  beehiveTrap:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  sprinklerTrap:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  magnifyingGlassTrap:
+    outline: {fileID: 0}
+    upgradePanel: {fileID: 0}
+    nameText: {fileID: 0}
+    descriptionText: {fileID: 0}
+  basicSprayUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  shotgunSprayUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  pitchforkUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  scytheUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  grappleUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  sniperUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  waterBalloonUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  milkChurnUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  restorativeGasUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  launchTrapUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  pullTrapUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  beehiveTrapUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  sprinklerTrapUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+  magnifyingGlassTrapUpgrades:
+    first:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    second:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
+    third:
+      cost: 0
+      button: {fileID: 0}
+      costText: {fileID: 0}
 --- !u!114 &362220207683556078
 MonoBehaviour:
   m_ObjectHideFlags: 0
