@@ -92562,8 +92562,84 @@ PrefabInstance:
       objectReference: {fileID: 8975492086203649253}
     - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: waves.Array.size
-      value: 1
+      value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a4c0ae5766c9bf146a1d9d73a4d47295, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d568de24985795c4a9fe74399be36698, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 99640837d397227478a5b53badbdf2ae, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8d4511423c101d8469bf9c12d47de9ab, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[5]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a7b0999fd3cafef4b9e328471e81796e, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[6]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d2eca57ce164d445b0f0064463c3152, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[7]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f69b2243c4f2a5746868730b2bf36ad2, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[8]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 34a63bc523703a4469eaca929bbfb322, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 5d4cbb34b2cd9d546b30ef197267774a, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: fd12aac2ade4c6544a41180f7572b9fc, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d8fb45aa455bb6a4288f3b8f0d285409, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[12]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 48678b48709288f4fa4e0aab45bb476a, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[13]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 0850aa792ebdb8a478ca37b05d44ee03, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[14]'
+      value: 
+      objectReference: {fileID: 11400000, guid: bbd1bf02fbae3fb4789f5201dc0212ed, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[15]'
+      value: 
+      objectReference: {fileID: 11400000, guid: dd816461a9488254d818ab2dcb054d2f, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[16]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c37b9f84b846426438f01818b2913402, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[17]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a18f28447309ff84e860733bd6b58c64, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[18]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 4e6a6f6f33bbf224e917ad330ce287e1, type: 2}
+    - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: 'waves.Array.data[19]'
+      value: 
+      objectReference: {fileID: 11400000, guid: feadf53c2dbdc0c498d65c65a199b6ff, type: 2}
     - target: {fileID: 6815491151963499697, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: availableEnemies.Array.size
       value: 7
