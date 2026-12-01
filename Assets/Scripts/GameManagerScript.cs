@@ -20,10 +20,15 @@ public class GameManagerScript : MonoBehaviour
     [Header("PauseMenu")]
     [SerializeField] private GameObject pauseMenu;
 
+    [Header("Ref")]
+    [SerializeField] private GameObject gameFinishedMenu;
+    [SerializeField] private WaveManager waveManager;
+
     private static int playerHP;
     private static int maximumHP;
     private static float playerStamina;
     private static float maxStamina;
+    public bool infiniteMode = false;
 
     private UpgradeManagerScript upgradeManager;
     private Coroutine healthRegenerationCoroutine;
@@ -73,6 +78,8 @@ public class GameManagerScript : MonoBehaviour
                 upgradeManager.ResetUpgrades();
 
             SceneManager.LoadScene("Main");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         if (isStunned)
@@ -232,5 +239,27 @@ public class GameManagerScript : MonoBehaviour
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         Time.timeScale = 1;
+    }
+
+    public void GameFinishedMenu()
+    {
+        if (gameFinishedMenu == null) return;
+
+        gameFinishedMenu.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 0;
+    }
+
+    public void ContinuePlayingInfinitely()
+    {
+        Debug.Log("infinite mode ACTIVATED :P");
+        gameFinishedMenu.SetActive(false);
+        waveManager.InitializeInfiniteMode();
+        infiniteMode = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        Time.timeScale = 1;
+
     }
 }

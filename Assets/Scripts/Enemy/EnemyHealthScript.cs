@@ -32,6 +32,10 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
     [Header("Enemy Information")]
     [SerializeField] private EnemyType enemyType;
+    [SerializeField] private float scaleFactor;
+    [SerializeField] private float healthFactor;
+    public float HealthFactor => healthFactor;
+    public float ScaleFactor => scaleFactor;
 
     [Header("Anim")]
     [SerializeField] private Animator animator;
