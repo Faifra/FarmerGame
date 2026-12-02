@@ -7623,6 +7623,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6895365664993474454, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8730964206436792459, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
       propertyPath: trapUpgrades
       value: 
@@ -38452,7 +38456,7 @@ MonoBehaviour:
       button: {fileID: 1036211558}
       costText: {fileID: 1324232079}
     third:
-      cost: 1
+      cost: 10
       button: {fileID: 634676176}
       costText: {fileID: 489705929}
   grappleUpgrades:
@@ -38582,7 +38586,7 @@ MonoBehaviour:
       button: {fileID: 1288358644}
       costText: {fileID: 188578960}
     third:
-      cost: 110
+      cost: 10
       button: {fileID: 1422895345}
       costText: {fileID: 1983578686}
 --- !u!114 &864730318
@@ -48253,6 +48257,22 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1690120161}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: pullTrapPrefab
+      value: 
+      objectReference: {fileID: 45234451}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: launchTrapPrefab
+      value: 
+      objectReference: {fileID: 581697592}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: beehiveTrapPrefab
+      value: 
+      objectReference: {fileID: 2114141476}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: sprinklerTrapPrefab
+      value: 
+      objectReference: {fileID: 638810337}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[0]'
       value: 
       objectReference: {fileID: 488027011}
@@ -48306,6 +48326,10 @@ PrefabInstance:
       objectReference: {fileID: 638810337}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[13]'
+      value: 
+      objectReference: {fileID: 1408162636}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: magnifyingGlassTrapPrefab
       value: 
       objectReference: {fileID: 1408162636}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
