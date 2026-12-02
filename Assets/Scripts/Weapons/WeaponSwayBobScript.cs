@@ -19,8 +19,8 @@ public class WeaponSwayBobScript : MonoBehaviour
     [SerializeField] private float maxTilt = 1f;
 
     [Header("Bobbing")]
-    public float speedCurve;
-    public float bobExaggeration;
+    public float speedCurve = 1;
+    public float bobExaggeration = 1;
     public Vector3 travelLimit = Vector3.one * 0.025f;
     public Vector3 bobLimit = Vector3.one * 0.01f;
 

@@ -21,6 +21,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float prepPhaseTime = 30f;
     [SerializeField] private float prepTimer = 0f;
     [SerializeField] private bool isPrepPhase = false;
+    [SerializeField] private bool changePhase = false;
 
     [Header("Enemy Health Scaling")]
     [SerializeField] private int healthIncreasePerWave = 10;
@@ -39,6 +40,11 @@ public class WaveManager : MonoBehaviour
     public bool IsPrepPhase
     {
         get => isPrepPhase;
+    }
+
+    public bool ChangePhase
+    {
+        set => changePhase = value;
     }
 
     [Header("References")]
@@ -61,6 +67,13 @@ public class WaveManager : MonoBehaviour
 
     private void Update()
     {
+        if (isPrepPhase && changePhase) //if is prep phase     
+        {
+            StartWave();
+            changePhase = false;
+            isPrepPhase = false;
+        }
+
         if (isPrepPhase) //if is prep phase     
         {
             waveTimer = 0f; //reset wave timer so it doesnt continue during prep phase
