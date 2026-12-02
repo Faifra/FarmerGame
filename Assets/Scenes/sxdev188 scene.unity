@@ -141,6 +141,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff795f11b42e22e4f879f5fa58bfa3ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MilkChurnUpgradeScript
+--- !u!218 &184740835 stripped
+Terrain:
+  m_CorrespondingSourceObject: {fileID: 2285884371591817573, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+  m_PrefabInstance: {fileID: 1236034984}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &275735400
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,6 +624,34 @@ PrefabInstance:
       propertyPath: rb
       value: 
       objectReference: {fileID: 551309296}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: terrain
+      value: 
+      objectReference: {fileID: 184740835}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: floorLayer.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: blendTerrainSounds
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: textureSounds.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: textureSounds.Array.data[0].Albedo
+      value: 
+      objectReference: {fileID: 2800000, guid: 6e3abed3edda0ae4b876a53ee95f7d37, type: 3}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: textureSounds.Array.data[0].Clips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995811818958422696, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: 'textureSounds.Array.data[0].Clips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 43860b1a41b13ae439f80a51a38b8621, type: 3}
     - target: {fileID: 4040055113021664364, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: totalText
       value: 
