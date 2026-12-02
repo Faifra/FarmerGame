@@ -134,11 +134,6 @@ public class PlayerMovementScript : MonoBehaviour
             return;
         }
 
-        if (PlayerCollisionScript.isCollidingWithWall())
-        {
-            finalMoveVector = Vector2.zero;
-        }
-
         grounded = PlayerCollisionScript.isGrounded();
 
         jumpTimer += Time.deltaTime;

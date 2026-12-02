@@ -9,18 +9,26 @@ public class flagInteract : MonoBehaviour, IInteractableScript
 
     [SerializeField] GameObject waveManagerGO;
 
+    [SerializeField] private bool isTutorial;
+
     private bool isPrepPhase;
 
     void Update()
     {
-        isPrepPhase = waveManagerGO.GetComponent<TutorialWaveManager>().IsPrepPhase;
+        if(isTutorial)
+            isPrepPhase = waveManagerGO.GetComponent<TutorialWaveManager>().IsPrepPhase;
+        else
+            isPrepPhase = waveManagerGO.GetComponent<WaveManager>().IsPrepPhase;
     }
 
     void ChangePhase()
     {
         if (isPrepPhase)
         {
-            waveManagerGO.GetComponent<TutorialWaveManager>().ChangePhase = true;
+            if(isTutorial)
+                waveManagerGO.GetComponent<TutorialWaveManager>().ChangePhase = true;
+            else
+                waveManagerGO.GetComponent<WaveManager>().ChangePhase = true;
         }
     }
 

@@ -26,7 +26,6 @@ public class PlayerCollisionScript : MonoBehaviour
     // ==========================================//
 
     private static Vector3 playerPosition;
-    private static bool playerCollidingWithWall = false;
 
     public static bool playerWallRunning;
     
@@ -66,17 +65,6 @@ public class PlayerCollisionScript : MonoBehaviour
 
     // ==========================================//
 
-    void OnCollisionEnter(Collision collision)
-    {
-        if (!collision.gameObject.CompareTag("WallRun")) // If we don't wall run
-        {
-            if(collision.GetContact(0).normal != Vector3.up && collision.GetContact(0).normal != Vector3.down) // and we aren't on the ground
-            {
-                playerCollidingWithWall = true;
-            }
-        }
-    }
-
     void OnCollisionStay(Collision collision)
     {
         if (!collision.gameObject.CompareTag("WallRun") || !toggleCameraDutch)
@@ -87,7 +75,7 @@ public class PlayerCollisionScript : MonoBehaviour
         {
             Vector3 normal = collision.GetContact(0).normal;
 
-            if(Mathf.Abs(normal.y) > 0.9f)
+            if(Mathf.Abs(normal.y) > 0.999f)
             {
                 targetDutch = 0;
                 return;
@@ -131,18 +119,10 @@ public class PlayerCollisionScript : MonoBehaviour
             playerWallRunning = false;
             CameraScript.SetCameraDutch(0);
         }
-        else
-        {
-            playerCollidingWithWall = false;
-        }
     }
 
     // ==========================================//
 
-    public static bool isCollidingWithWall()
-    {
-        return playerCollidingWithWall;
-    }
 
     public static bool isGrounded()
     {
@@ -155,7 +135,6 @@ public class PlayerCollisionScript : MonoBehaviour
                 Debug.DrawRay(playerPosition, -hit.normal * hit.distance, Color.red); 
 
             PlayerMovementScript.jumpTimer = 0;
-            playerCollidingWithWall = false;
             return true;
         }
         else
