@@ -42,6 +42,13 @@ public class GameManagerScript : MonoBehaviour
 
     private InputAction pauseAction;
 
+    [Header("Volume Settings")]
+    private static float maxVolume = 1;
+    private static float maxMusicVolume = .25f;
+    private static float maxSFXVolume = 1;
+
+
+
     private void Awake()
     {
         if (instance != null && instance != this)
@@ -112,6 +119,16 @@ public class GameManagerScript : MonoBehaviour
 
     }
 
+
+    public static float GetMaxMusicVolume()
+    {
+        return maxVolume * maxMusicVolume;
+    }
+
+    public static float GetMaxSFXVolume()
+    {
+        return maxVolume * maxSFXVolume;
+    }
 
     public static void SetHP(int newhp)
     {

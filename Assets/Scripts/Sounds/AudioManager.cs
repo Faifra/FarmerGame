@@ -15,9 +15,9 @@ public class AudioManager : MonoBehaviour
         StartCoroutine(PlaySFXCoroutine(audioClip, volume));
     }
 
-    public void PlaySFXOneShot(AudioClip audioClip, float volumeScale, float volume = 1f)
+    public void PlayMusic(AudioClip audioClip, float volume = 1f)
     {
-        StartCoroutine(PlaySFXCoroutineOneShot(audioClip, volumeScale, volume));
+        StartCoroutine(PlayMusicCoroutine(audioClip, volume));
     }
 
     IEnumerator PlaySFXCoroutine(AudioClip audioClip, float volume = 1f)
@@ -32,11 +32,13 @@ public class AudioManager : MonoBehaviour
         Destroy(audioSource);
     }
 
-    IEnumerator PlaySFXCoroutineOneShot(AudioClip audioClip, float volumeScale, float volume = 1f)
+
+        IEnumerator PlayMusicCoroutine(AudioClip audioClip, float volume = 1f)
     {
         AudioSource audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.clip = audioClip;
         audioSource.volume = volume;
-        audioSource.PlayOneShot(audioClip, volumeScale);
+        audioSource.Play();
 
         yield return new WaitForSeconds(audioSource.clip.length * 2);
 

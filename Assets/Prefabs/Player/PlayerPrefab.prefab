@@ -173,6 +173,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &3797518422713850203
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -234,6 +243,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 1
   sniperUpgrades: {fileID: 2021485893377907007}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 0}
   streamAmmoInterval: 0.1
   magazineSize: 5
@@ -285,6 +295,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!1 &560526940225431160
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,6 +414,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &7963695016806031783
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -456,6 +484,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 0
   sniperUpgrades: {fileID: 0}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 6761224998641575531}
   streamAmmoInterval: 0.1
   magazineSize: 30
@@ -569,6 +598,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &7331795095487126524
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -630,6 +668,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 0
   sniperUpgrades: {fileID: 0}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 0}
   streamAmmoInterval: 0.1
   magazineSize: 5
@@ -763,6 +802,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &2953153728246062114
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -824,6 +872,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 0
   sniperUpgrades: {fileID: 0}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 0}
   streamAmmoInterval: 0.1
   magazineSize: 50
@@ -957,6 +1006,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &7151542916496845100
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1018,6 +1076,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 0
   sniperUpgrades: {fileID: 0}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 0}
   streamAmmoInterval: 0.1
   magazineSize: 5
@@ -11228,6 +11287,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5414414110882789466}
   - component: {fileID: 3995811818958422696}
+  - component: {fileID: 7743622781150715070}
   - component: {fileID: 8786290955130515017}
   - component: {fileID: 4348695818364076343}
   - component: {fileID: 8202873113592248247}
@@ -11275,8 +11335,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a61980539afda1d40b2a38fb43ae293d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFootstepsScript
-  footStepSFX: {fileID: 8300000, guid: 43860b1a41b13ae439f80a51a38b8621, type: 3}
-  TimeInBetweenSteps: 0.35
+  floorLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  textureSounds:
+  - Albedo: {fileID: 2800000, guid: 6e3abed3edda0ae4b876a53ee95f7d37, type: 3}
+    Clips:
+    - {fileID: 8300000, guid: 43860b1a41b13ae439f80a51a38b8621, type: 3}
+--- !u!114 &7743622781150715070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4226127632634856397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca1136e0058cdd34e951308783e3963c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMusicScript
+  musicFiles:
+  - {fileID: 0}
 --- !u!114 &8786290955130515017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16507,6 +16586,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &2877910792446546487
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16586,6 +16674,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!1 &5405579229288959034
 GameObject:
   m_ObjectHideFlags: 0
@@ -16696,6 +16793,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!65 &7176103771240588521
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -16757,6 +16863,7 @@ MonoBehaviour:
   shotgunBurstInterval: 0.25
   sniperWeapon: 0
   sniperUpgrades: {fileID: 0}
+  sniperScope: {fileID: 0}
   liquidStream: {fileID: 3428594504957908632}
   streamAmmoInterval: 0.1
   magazineSize: 12
@@ -22176,6 +22283,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 383e8b438c1276245bab4bca38cc0a1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerWeapons
+  weaponOwnership: 
   weapons:
   - {fileID: 5405579229288959034}
   - {fileID: 560526940225431160}
@@ -22558,6 +22666,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!114 &6741627665431127942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23071,6 +23188,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwayBobScript
   smooth: 5
   multiplier: 5
+  swayAmount: 0.05
+  maxSway: 0.12
+  smoothSpeed: 10
+  tiltAmount: 4
+  maxTilt: 1
+  speedCurve: 1
+  bobExaggeration: 1
+  travelLimit: {x: 0.025, y: 0.025, z: 0.025}
+  bobLimit: {x: 0.01, y: 0.01, z: 0.01}
 --- !u!114 &3628469831461196161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23259,11 +23385,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3548507122829324889, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071068
+      value: 0.57735026
       objectReference: {fileID: 0}
     - target: {fileID: 3548507122829324889, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.7071068
+      value: 0.57735026
+      objectReference: {fileID: 0}
+    - target: {fileID: 3548507122829324889, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.57735026
       objectReference: {fileID: 0}
     - target: {fileID: 3548507122829324889, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -57,7 +57,7 @@ public class PlayerFootstepsScript : MonoBehaviour
             if(textureSound.Albedo == renderer.material.GetTexture("_MainTex"))
             {
                 AudioClip clip = GetClipFromTextureSound(textureSound);
-                AudioManager.instance.PlaySFX(clip);
+                AudioManager.instance.PlaySFX(clip, GameManagerScript.GetMaxSFXVolume());
                 yield return new WaitForSeconds(clip.length);
                 break;
             }
@@ -95,7 +95,7 @@ public class PlayerFootstepsScript : MonoBehaviour
             if(textureSound.Albedo == terrain.terrainData.terrainLayers[primaryIndex].diffuseTexture)
             {
                 AudioClip clip = GetClipFromTextureSound(textureSound);
-                AudioManager.instance.PlaySFX(clip);
+                AudioManager.instance.PlaySFX(clip, GameManagerScript.GetMaxSFXVolume());
                 yield return new WaitForSeconds(clip.length);
                 break;
             }
