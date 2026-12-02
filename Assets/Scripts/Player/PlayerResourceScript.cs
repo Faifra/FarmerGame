@@ -16,7 +16,7 @@ public class PlayerResourceScript : MonoBehaviour
     [SerializeField] private float pendingDisplayTime = 0.75f;
 
     // Tracks confirmed resources and newly collected pending drops.
-    private int totalDrops = 0;
+    private int totalDrops = 100;
     private int pendingDrops = 0;
 
     // Reference to the coroutine that confirms pending drops.
