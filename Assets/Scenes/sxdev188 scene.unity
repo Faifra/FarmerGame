@@ -204,6 +204,81 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8674885250339202490, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
   m_PrefabInstance: {fileID: 1021588419}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &433173305
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 433173306}
+  - component: {fileID: 433173308}
+  - component: {fileID: 433173307}
+  m_Layer: 5
+  m_Name: DamageUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &433173306
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433173305}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1198417349}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 200}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &433173307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433173305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0.9150943, b: 0.0360439, a: 0.4745098}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 6962142793147386144, guid: a3be8d8b06341d647970f08f80702a47, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &433173308
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 433173305}
+  m_CullTransparentMesh: 1
 --- !u!54 &551309296 stripped
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 6206153205966586407, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
@@ -517,7 +592,10 @@ PrefabInstance:
       objectReference: {fileID: 7970375526676320489, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3614741336926475277, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 433173306}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
 --- !u!114 &1198417347 stripped
@@ -542,6 +620,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4023225ca04fa3c43aad81cda9643015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeMenuScript
+--- !u!224 &1198417349 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3614741336926475277, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
+  m_PrefabInstance: {fileID: 1021588419}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1200449781 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5208333469501173769, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
@@ -824,6 +907,10 @@ PrefabInstance:
       propertyPath: 'musicFiles.Array.data[2]'
       value: 
       objectReference: {fileID: 8300000, guid: ac19f59f898659a4981b620e0a4f5ce4, type: 3}
+    - target: {fileID: 8202873113592248247, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: damageUI
+      value: 
+      objectReference: {fileID: 433173305}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: weaponOwnership.Array.size
       value: 3

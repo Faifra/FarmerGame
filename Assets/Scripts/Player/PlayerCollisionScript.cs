@@ -1,3 +1,4 @@
+using Microsoft.Unity.VisualStudio.Editor;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -20,6 +21,10 @@ public class PlayerCollisionScript : MonoBehaviour
 
     [Header("Pushback settings")]
     [SerializeField] private float pushbackForce = 250f;
+    [SerializeField] private float pushbackRadius = 10f;
+
+    [Header("Damage UI")]
+    [SerializeField] private GameObject damageUI;
 
     [Header("Debug")]
     [SerializeField] private bool toggleCameraDutch;
@@ -35,7 +40,7 @@ public class PlayerCollisionScript : MonoBehaviour
     private float currentDutch;
     private float dutchVelocity;
     private float targetDutch;
-
+    
     // ==========================================//
 
     void Start()
@@ -74,7 +79,8 @@ public class PlayerCollisionScript : MonoBehaviour
         {
             if(gameObject.TryGetComponent<PlayerMovementScript>(out PlayerMovementScript move))
             {
-                move.GetComponent<Rigidbody>().AddExplosionForce(pushbackForce, collision.GetContact(0).point, 10f);
+                move.GetComponent<Rigidbody>().AddExplosionForce(pushbackForce, collision.GetContact(0).point, pushbackRadius);
+                damageUI.SetActive(true);
             }
         }
 
@@ -125,6 +131,11 @@ public class PlayerCollisionScript : MonoBehaviour
 
     void OnCollisionExit(Collision collision)
     {
+        if (collision.gameObject.layer == 6)
+        {
+            damageUI.SetActive(false);
+        }
+
         if (collision.gameObject.CompareTag("WallRun"))
         {
             playerWallRunning = false;
