@@ -18,6 +18,9 @@ public class PlayerCollisionScript : MonoBehaviour
     [SerializeField] private float dutchSmoothTime = 0.2f;
     [SerializeField] private float dutchAngle = 25f;
 
+    [Header("Pushback settings")]
+    [SerializeField] private float pushbackForce = 250f;
+
     [Header("Debug")]
     [SerializeField] private bool toggleCameraDutch;
     [SerializeField]
@@ -67,6 +70,14 @@ public class PlayerCollisionScript : MonoBehaviour
 
     void OnCollisionStay(Collision collision)
     {
+        if (collision.gameObject.layer == 6)
+        {
+            if(gameObject.TryGetComponent<PlayerMovementScript>(out PlayerMovementScript move))
+            {
+                move.GetComponent<Rigidbody>().AddExplosionForce(pushbackForce, collision.GetContact(0).point, 10f);
+            }
+        }
+
         if (!collision.gameObject.CompareTag("WallRun") || !toggleCameraDutch)
         {
             targetDutch = 0;
