@@ -5020,7 +5020,10 @@ MonoBehaviour:
   healthFactor: 3
   animator: {fileID: 0}
   deathAnimDuration: 2
+  isTutorial: 0
   currentHealth: 0
+  hitSoundEffects:
+  - {fileID: 8300000, guid: 537b63d8d2a5fd8428332df6580942dd, type: 3}
 --- !u!114 &298646653621758668
 MonoBehaviour:
   m_ObjectHideFlags: 0

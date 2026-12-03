@@ -56,6 +56,9 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
     public bool IsDead => isDead;
 
+    [Header("Sound effect")]
+    [SerializeField] private AudioClip[] hitSoundEffects;
+
     // References to additional enemy components.
     private EnemyDropsScript dropsScript;
     private int bonusDropsOnDeath;
@@ -164,7 +167,23 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
         DamageNumberScript number = Instantiate(damageNumberPrefab, spawnPosition, Quaternion.identity);
 
+        // Sound effectsstr
+        StartCoroutine(StartSFX());
+
         number.Initialize(damage);
+    }
+
+    private IEnumerator StartSFX()
+    {
+        while (true)
+        {
+            Debug.Log("Hello");
+            int index = Random.Range(0, hitSoundEffects.Length);
+            AudioClip clip = hitSoundEffects[index];
+            AudioManager.instance.PlaySFX(clip, GameManagerScript.GetMaxSFXVolume());
+            yield return new WaitForSeconds(clip.length);
+            break;
+        }
     }
 
     // Applies damage and interrupts enemy movement with knockback.

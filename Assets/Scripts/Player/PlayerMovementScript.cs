@@ -44,6 +44,9 @@ public class PlayerMovementScript : MonoBehaviour
     [Tooltip("How fast the speed dissapears after dashing, higher = faster dissapearance")]
     [SerializeField] private float dashSpeedChangeFactor = 25f;
 
+    [Header("Sprinting UI")]
+    [SerializeField] GameObject sprintingParticleSystem;
+
     [Header("Debug")]
     [SerializeField] private int maxJumps = 1;
     [SerializeField] private int jumpsLeft;
@@ -357,6 +360,7 @@ public class PlayerMovementScript : MonoBehaviour
     {
         if (shouldSprint)
         {
+            
             if (GameManagerScript.GetStamina() <= 0)
             {
                 shouldSprint = false;
@@ -371,6 +375,8 @@ public class PlayerMovementScript : MonoBehaviour
 
                 CameraScript.SetCameraFOV(Mathf.MoveTowards(CameraScript.GetCameraFov(), maxFOV + playerRunFOV, playerRunTimerRate * Time.fixedDeltaTime));
             }
+
+            sprintingParticleSystem.SetActive(true);
         }
         else
         {
@@ -382,6 +388,8 @@ public class PlayerMovementScript : MonoBehaviour
             }
 
             CameraScript.SetCameraFOV(Mathf.MoveTowards(CameraScript.GetCameraFov(), maxFOV, playerRunTimerRate * Time.fixedDeltaTime));
+
+            sprintingParticleSystem.SetActive(false);
         }
     }
 
