@@ -12,6 +12,8 @@ public class PowerUpScript : MonoBehaviour
     [SerializeField]
     private PlayerMovementScript movementScript;
 
+    [SerializeField] private TMPro.TMP_Text powerupText;
+
     void Start()
     {
         // Fail safe
@@ -25,8 +27,15 @@ public class PowerUpScript : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             powerup_pickup.Invoke();
+            IncrementPowerUp();
             movementScript.ApplyPowerUp(powerUp);
             Destroy(gameObject);
         }
     }
+
+    public void IncrementPowerUp()
+    {
+        powerupText.text = (int.Parse(powerupText.text) + 1).ToString();
+    }
+
 }
