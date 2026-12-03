@@ -536,6 +536,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8599068885126900071, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
   m_PrefabInstance: {fileID: 4849156272289906762}
   m_PrefabAsset: {fileID: 0}
+--- !u!20 &1539210859 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 1891651282766926111, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 1109367888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1677338506 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1042858428827321318, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
@@ -860,6 +865,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3061656331546378820, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3192330342856574296, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1161,6 +1170,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LevelPrefab
       objectReference: {fileID: 0}
+    - target: {fileID: 1323277513130667505, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1539210859}
     - target: {fileID: 1500842150336309545, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1201,6 +1214,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1905873523743249975, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2967636426838708790, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: powerupText
       value: 
@@ -1229,6 +1246,10 @@ PrefabInstance:
       propertyPath: powerup_pickup.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1481772948}
+    - target: {fileID: 4429317936735956099, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1539210859}
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: traps.beehive
       value: 
@@ -1301,6 +1322,10 @@ PrefabInstance:
       propertyPath: powerup_pickup.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1481772948}
+    - target: {fileID: 6717409873802426024, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7216160372256504650, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: pauseMenu
       value: 
@@ -1334,7 +1359,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1481772948}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 6717409873802426024, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+    - {fileID: 1905873523743249975, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}

@@ -15,7 +15,7 @@ public class PlayerShootSoundScript : MonoBehaviour
 
     void Update()
     {
-        if (attackAction.WasPressedThisFrame())
+        if (attackAction.WasPressedThisFrame() && Time.timeScale != 0)
         {
             StartCoroutine(StartShoot());
         }

@@ -233,6 +233,7 @@ public class GameManagerScript : MonoBehaviour
         if(pauseMenu == null)
             return;
 
+
         pauseMenu.SetActive(true);
         Time.timeScale = 0;
         Cursor.lockState = CursorLockMode.None;
