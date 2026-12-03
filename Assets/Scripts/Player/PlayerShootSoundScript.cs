@@ -1,16 +1,35 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerShootSoundScript : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public AudioClip[] shootFiles;
+
+    private InputAction attackAction;
+
     void Start()
     {
-        
+        attackAction = InputSystem.actions.FindAction("Attack");
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (attackAction.WasPressedThisFrame())
+        {
+            StartCoroutine(StartShoot());
+        }
+    }
+
+    private IEnumerator StartShoot()
+    {
+        while (true)
+        {
+            int index = Random.Range(0, shootFiles.Length);
+            AudioClip clip = shootFiles[index];
+            AudioManager.instance.PlaySFX(clip, GameManagerScript.GetMaxSFXVolume());
+            yield return new WaitForSeconds(clip.length);
+            break;
+        }
     }
 }

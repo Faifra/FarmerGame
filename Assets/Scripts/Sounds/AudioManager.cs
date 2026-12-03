@@ -33,7 +33,7 @@ public class AudioManager : MonoBehaviour
     }
 
 
-        IEnumerator PlayMusicCoroutine(AudioClip audioClip, float volume = 1f)
+    IEnumerator PlayMusicCoroutine(AudioClip audioClip, float volume = 1f)
     {
         AudioSource audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.clip = audioClip;
