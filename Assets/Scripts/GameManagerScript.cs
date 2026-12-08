@@ -327,26 +327,4 @@ public class GameManagerScript : MonoBehaviour
             Cursor.visible = false;
         }
     }
-
-    public void GameFinishedMenu()
-    {
-        if (gameFinishedMenu == null) return;
-
-        gameFinishedMenu.SetActive(true);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-        Time.timeScale = 0;
-    }
-
-    public void ContinuePlayingInfinitely()
-    {
-        Debug.Log("infinite mode ACTIVATED :P");
-        gameFinishedMenu.SetActive(false);
-        waveManager.InitializeInfiniteMode();
-        infiniteMode = true;
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-        Time.timeScale = 1;
-
-    }
 }
