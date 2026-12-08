@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
+using static UnityEngine.Timeline.DirectorControlPlayable;
 
 /// <summary>
 /// Handles the upgrade menu, item selection, and purchases.
@@ -293,6 +295,8 @@ public class UpgradeMenuScript : MonoBehaviour
     private UpgradeDefinition[] upgrades;
     private ItemSelection[] itemSelections;
 
+    private InputAction closeMenuAction;
+
     // --------------------------------------------------
     // INITIALIZATION
     // --------------------------------------------------
@@ -304,6 +308,8 @@ public class UpgradeMenuScript : MonoBehaviour
         UpdateCostLabels();
         ShowPurchaseTrapsTab();
         UpdateButton();
+
+        closeMenuAction = InputSystem.actions.FindAction("CloseMenu");
     }
 
     private void InitializeUpgradeDefinitions()
@@ -516,6 +522,17 @@ public class UpgradeMenuScript : MonoBehaviour
         UpdateButton();
     }
 
+    private void Update()
+    {
+        if (!menuOpen)
+            return;
+
+        if (closeMenuAction != null && closeMenuAction.WasPressedThisFrame())
+        {
+            CloseMenu();
+        }
+    }
+
     public void CloseMenu()
     {
         if (!menuOpen)
@@ -541,6 +558,9 @@ public class UpgradeMenuScript : MonoBehaviour
 
         if (playerWeapons != null)
             playerWeapons.SetMenuOpen(isOpen);
+
+        if (GameManagerScript.instance != null)
+            GameManagerScript.instance.SetUpgradeMenuOpen(isOpen);
     }
 
     // --------------------------------------------------

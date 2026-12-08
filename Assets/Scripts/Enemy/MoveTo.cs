@@ -80,7 +80,13 @@ public class MoveTo : MonoBehaviour
             {
                 agent.isStopped = false;
 
-                float distanceToGoal = Vector3.Distance(transform.position, goal.position);
+                Vector3 enemyPosition = transform.position;
+                Vector3 playerPosition = goal.position;
+
+                enemyPosition.y = 0f;
+                playerPosition.y = 0f;
+
+                float distanceToGoal = Vector3.Distance(enemyPosition, playerPosition);
 
                 if (distanceToGoal <= directChaseDistance)
                 {

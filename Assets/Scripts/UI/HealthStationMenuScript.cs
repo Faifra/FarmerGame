@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class HealthStationMenuScript : MonoBehaviour
 {
@@ -36,8 +37,7 @@ public class HealthStationMenuScript : MonoBehaviour
     [SerializeField] private HealthStationItemCardScript cardPrefab;
 
     [Header("Items")]
-    [SerializeField]
-    private List<FikaItem> items = new List<FikaItem>
+    [SerializeField] private List<FikaItem> items = new List<FikaItem>
     {
         new FikaItem
         {
@@ -117,6 +117,8 @@ public class HealthStationMenuScript : MonoBehaviour
 
     public bool IsMenuOpen => menuOpen;
 
+    private InputAction closeMenuAction;
+
     private void Start()
     {
         if (healthStationMenu != null)
@@ -124,6 +126,8 @@ public class HealthStationMenuScript : MonoBehaviour
 
         BuildItemCards();
         UpdateTotals();
+
+        closeMenuAction = InputSystem.actions.FindAction("CloseMenu");
     }
 
     private void BuildItemCards()
@@ -143,16 +147,9 @@ public class HealthStationMenuScript : MonoBehaviour
 
             FikaItem item = items[i];
 
-            HealthStationItemCardScript card =
-                Instantiate(cardPrefab, cardContainer);
+            HealthStationItemCardScript card = Instantiate(cardPrefab, cardContainer);
 
-            card.Setup(
-                i,
-                item.icon,
-                item.itemName,
-                item.description,
-                OnQuantityChanged
-            );
+            card.Setup(i, item.icon, item.itemName, item.description, OnQuantityChanged);
         }
     }
 
@@ -187,10 +184,7 @@ public class HealthStationMenuScript : MonoBehaviour
 
     private int CalculateEffectiveHealing()
     {
-        int missingHealth = Mathf.Max(
-            0,
-            GameManagerScript.MaxHP - GameManagerScript.GetHP()
-        );
+        int missingHealth = Mathf.Max(0, GameManagerScript.MaxHP - GameManagerScript.GetHP());
 
         return Mathf.Min(CalculateTotalHealing(), missingHealth);
     }
@@ -212,8 +206,7 @@ public class HealthStationMenuScript : MonoBehaviour
         if (purchaseButton != null)
         {
             bool hasSelection = totalCost > 0;
-            bool canAfford = playerResources != null &&
-                             playerResources.TotalDrops >= totalCost;
+            bool canAfford = playerResources != null && playerResources.TotalDrops >= totalCost;
 
             purchaseButton.interactable = hasSelection && canAfford;
         }
@@ -304,7 +297,21 @@ public class HealthStationMenuScript : MonoBehaviour
         if (playerWeapons != null)
             playerWeapons.SetMenuOpen(true);
 
+        if (GameManagerScript.instance != null)
+            GameManagerScript.instance.SetHealthMenuOpen(true);
+
         UpdateTotals();
+    }
+
+    private void Update()
+    {
+        if (!menuOpen)
+            return;
+
+        if (closeMenuAction != null && closeMenuAction.WasPressedThisFrame())
+        {
+            CloseMenu();
+        }
     }
 
     public void CloseMenu()
@@ -327,5 +334,8 @@ public class HealthStationMenuScript : MonoBehaviour
 
         if (playerWeapons != null)
             playerWeapons.SetMenuOpen(false);
+
+        if (GameManagerScript.instance != null)
+            GameManagerScript.instance.SetHealthMenuOpen(false);
     }
 }

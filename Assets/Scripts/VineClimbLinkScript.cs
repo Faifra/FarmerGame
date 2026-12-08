@@ -50,7 +50,7 @@ public class VineClimbLinkScript : MonoBehaviour
 
         navMeshLink.endPoint = navMeshLink.transform.InverseTransformPoint(endPoint);
 
-        navMeshLink.bidirectional = false;
+        navMeshLink.bidirectional = true;
         navMeshLink.activated = true;
         navMeshLink.enabled = true;
 
