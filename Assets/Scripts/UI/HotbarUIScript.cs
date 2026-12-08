@@ -1,80 +1,165 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 /// <summary>
-/// Updates the hotbar UI to display the assigned weapon in each slot.
+/// Updates the weapon and trap hotbar UI.
 /// </summary>
 public class HotbarUIScript : MonoBehaviour
 {
-    // Reference to the player's weapon and hotbar management system.
     [Header("References")]
     [SerializeField] private PlayerWeaponsScript playerWeapons;
 
-    // UI labels for hotbar slots 1 through 9.
-    [Header("Slot Labels (1 to 9)")]
-    [SerializeField] private TextMeshProUGUI[] slotLabels;
+    [Header("Weapon Hotbar Slots (1 to 9)")]
+    [SerializeField] private GameObject[] weaponSlotObjects;
+    [SerializeField] private TextMeshProUGUI[] weaponSlotLabels;
+    [SerializeField] private Outline[] weaponSlotOutlines;
 
-    [Header("Slot Outlines (1 to 9)")]
-    [SerializeField] private Outline[] slotOutlines;
+    [Header("Trap Hotbar Slots (1 to 5)")]
+    [SerializeField] private GameObject[] trapSlotObjects;
+    [SerializeField] private TextMeshProUGUI[] trapSlotLabels;
+    [SerializeField] private Outline[] trapSlotOutlines;
 
-    // Stores previous label values to avoid unnecessary UI updates.
-    private string[] previousLabels = new string[9];
-    private int previousSelectedSlot = -1;
+    [Header("Trap Slot Counts (1 to 5)")]
+    [SerializeField] private TextMeshProUGUI[] trapSlotCountLabels;
 
-    // Initializes the hotbar display.
-    void Start()
+    [Header("Outline Colors")]
+    [SerializeField] private Color selectedOutlineColor = new Color(0.898f, 0.722f, 0.361f);
+    [SerializeField] private Color unselectedOutlineColor = new Color(0.753f, 0.753f, 0.753f);
+
+    [Header("Hotbar Toggle Hint")]
+    [SerializeField] private Image tabHintBackground;
+    [SerializeField] private Color normalHintColor = Color.white;
+    [SerializeField] private Color pressedHintColor = new Color(0.55f, 0.55f, 0.55f);
+    [SerializeField] private float pressedDuration = 0.15f;
+
+    private InputAction toggleHotbarAction;
+    private float pressedTimer;
+
+    private void Start()
+    {
+        toggleHotbarAction = InputSystem.actions.FindAction("Hotbar Toggle");
+
+        if (tabHintBackground != null)
+            tabHintBackground.color = normalHintColor;
+    }
+
+    private void Update()
     {
         RefreshHotbar();
         UpdateSelectedOutline();
+        UpdateTabHint();
     }
 
-    // Keeps the displayed slots synchronized with the player's hotbar.
-    void Update()
-    {
-        RefreshHotbar();
-        UpdateSelectedOutline();
-    }
-
-    // Updates slot labels when their assigned weapon changes.
     private void RefreshHotbar()
     {
-        if (playerWeapons == null || slotLabels == null)
+        if (playerWeapons == null)
             return;
 
-        for (int i = 0; i < slotLabels.Length && i < 9; i++)
-        {
-            if (slotLabels[i] == null)
-                continue;
+        bool trapsActive = playerWeapons.IsTrapHotbarActive();
 
+        GameObject[] activeObjects = trapsActive ? trapSlotObjects : weaponSlotObjects;
+        TextMeshProUGUI[] activeLabels = trapsActive ? trapSlotLabels : weaponSlotLabels;
+
+        GameObject[] inactiveObjects = trapsActive ? weaponSlotObjects : trapSlotObjects;
+
+        SetSlotsInactive(inactiveObjects);
+
+        if (activeObjects == null || activeLabels == null)
+            return;
+
+        for (int i = 0; i < activeObjects.Length; i++)
+        {
             string weaponName = playerWeapons.GetHotbarSlotName(i);
 
-            string labelText = string.IsNullOrEmpty(weaponName) ? (i + 1).ToString() : (i + 1) + "\n" + weaponName;
+            bool isOccupied = trapsActive || !string.IsNullOrEmpty(weaponName);
 
-            if (previousLabels[i] != labelText)
+            if (activeObjects[i] != null && activeObjects[i].activeSelf != isOccupied)
+                activeObjects[i].SetActive(isOccupied);
+
+            if (i < activeLabels.Length && activeLabels[i] != null)
             {
-                slotLabels[i].text = labelText;
-                previousLabels[i] = labelText;
+                activeLabels[i].text = isOccupied ? (i + 1) + "\n" + weaponName : "";
             }
+        }
+
+        if (trapSlotCountLabels != null)
+        {
+            for (int i = 0; i < trapSlotCountLabels.Length && i < 5; i++)
+            {
+                if (trapSlotCountLabels[i] != null)
+                {
+                    int count = playerWeapons.GetTrapCount(i);
+
+                    trapSlotCountLabels[i].text = count.ToString();
+                    trapSlotCountLabels[i].gameObject.SetActive(trapsActive);
+                }
+            }
+        }
+    }
+
+    private void SetSlotsInactive(GameObject[] slots)
+    {
+        if (slots == null)
+            return;
+
+        foreach (GameObject slot in slots)
+        {
+            if (slot != null && slot.activeSelf)
+                slot.SetActive(false);
         }
     }
 
     private void UpdateSelectedOutline()
     {
-        if (playerWeapons == null || slotOutlines == null)
+        if (playerWeapons == null)
+            return;
+
+        bool trapsActive = playerWeapons.IsTrapHotbarActive();
+
+        UpdateOutlines(weaponSlotOutlines, !trapsActive);
+        UpdateOutlines(trapSlotOutlines, trapsActive);
+    }
+
+    private void UpdateOutlines(Outline[] outlines, bool isActiveHotbar)
+    {
+        if (outlines == null)
             return;
 
         int selectedSlot = playerWeapons.GetCurrentHotbarSlot();
 
-        if (selectedSlot == previousSelectedSlot)
+        for (int i = 0; i < outlines.Length; i++)
+        {
+            if (outlines[i] == null)
+                continue;
+
+            bool isSelected = isActiveHotbar && i == selectedSlot;
+
+            outlines[i].effectColor = isSelected ? selectedOutlineColor : unselectedOutlineColor;
+
+            outlines[i].enabled = isActiveHotbar;
+        }
+    }
+
+    private void UpdateTabHint()
+    {
+        if (tabHintBackground == null || toggleHotbarAction == null)
             return;
 
-        previousSelectedSlot = selectedSlot;
-
-        for (int i = 0; i < slotOutlines.Length; i++)
+        if (toggleHotbarAction.WasPressedThisFrame())
         {
-            if (slotOutlines[i] != null)
-                slotOutlines[i].enabled = (i == selectedSlot);
+            pressedTimer = pressedDuration;
+        }
+
+        if (pressedTimer > 0f)
+        {
+            pressedTimer -= Time.unscaledDeltaTime;
+            tabHintBackground.color = pressedHintColor;
+        }
+        else
+        {
+            tabHintBackground.color = normalHintColor;
         }
     }
 }

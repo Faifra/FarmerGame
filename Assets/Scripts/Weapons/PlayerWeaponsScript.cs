@@ -21,11 +21,12 @@ public class PlayerWeaponsScript : MonoBehaviour
     [SerializeField] private GameObject[] weapons;
 
     // Number of slots available in each hotbar.
-    private const int HotbarSize = 9;
+    private const int PrimaryHotbarSize = 9;
+    private const int TrapHotbarSize = 5;
 
     // Stores regular weapons and traps separately.
-    private GameObject[] primaryHotbar = new GameObject[HotbarSize];
-    private GameObject[] trapHotbar = new GameObject[HotbarSize];
+    private GameObject[] primaryHotbar = new GameObject[PrimaryHotbarSize];
+    private GameObject[] trapHotbar = new GameObject[TrapHotbarSize];
 
     // Input actions for combat, hotbar switching, and slot selection.
     private InputAction attackAction;
@@ -33,7 +34,7 @@ public class PlayerWeaponsScript : MonoBehaviour
     private InputAction placeTrapAction;
     private InputAction toggleHotbarAction;
     private InputAction reloadAction;
-    private InputAction[] selectActions = new InputAction[HotbarSize];
+    private InputAction[] selectActions = new InputAction[PrimaryHotbarSize];
 
     // Tracks the selected slot and currently active hotbar.
     private int currentSlot = -1;
@@ -80,7 +81,7 @@ public class PlayerWeaponsScript : MonoBehaviour
         toggleHotbarAction = InputSystem.actions.FindAction("Hotbar Toggle");
         reloadAction = InputSystem.actions.FindAction("Reload");
 
-        for (int i = 0; i < HotbarSize; i++)
+        for (int i = 0; i < PrimaryHotbarSize; i++)
         {
             selectActions[i] = InputSystem.actions.FindAction("Select " + (i + 1));
         }
@@ -133,13 +134,19 @@ public class PlayerWeaponsScript : MonoBehaviour
                 {
                     sprinklerTrapWeapon = weapon;
                 }
-                else if (nextSlot < HotbarSize)
+                else if (nextSlot < PrimaryHotbarSize)
                 {
                     primaryHotbar[nextSlot] = weapon;
                     nextSlot++;
                 }
             }
         }
+
+        trapHotbar[0] = launchTrapWeapon;
+        trapHotbar[1] = pullTrapWeapon;
+        trapHotbar[2] = beehiveTrapWeapon;
+        trapHotbar[3] = sprinklerTrapWeapon;
+        trapHotbar[4] = magnifyingGlassTrapWeapon;
 
         SelectFirstAvailableSlot();
     }
@@ -226,91 +233,76 @@ public class PlayerWeaponsScript : MonoBehaviour
         menuOpen = open;
     }
 
-    // Adds a launch trap to the rightmost available trap hotbar slot.
+    public int GetTrapCount(int slot)
+    {
+        if (slot < 0 || slot >= TrapHotbarSize)
+            return 0;
+
+        switch (slot)
+        {
+            case 0:
+                return launchTrapCount;
+
+            case 1:
+                return pullTrapCount;
+
+            case 2:
+                return beehiveTrapCount;
+
+            case 3:
+                return sprinklerTrapCount;
+
+            case 4:
+                return magnifyingGlassTrapCount;
+
+            default:
+                return 0;
+        }
+    }
+
+    // Increases the number of launch traps the player has.
     public void AddLaunchTrap()
     {
-        int slot = FindRightmostEmptySlot(trapHotbar);
-
-        if (slot == -1)
-            return;
-
         if (launchTrapWeapon == null || launchTrapPrefab == null)
             return;
 
-        trapHotbar[slot] = launchTrapWeapon;
         launchTrapCount++;
     }
 
-    // Adds a pull trap to the rightmost available trap hotbar slot.
+    // Increases the number of pull traps the player has.
     public void AddPullTrap()
     {
-        int slot = FindRightmostEmptySlot(trapHotbar);
-
-        if (slot == -1)
-            return;
-
         if (pullTrapWeapon == null || pullTrapPrefab == null)
             return;
 
-        trapHotbar[slot] = pullTrapWeapon;
         pullTrapCount++;
     }
 
-    // Adds a beehive trap to the rightmost available trap hotbar slot.
+    // Increases the number of beehive traps the player has.
     public void AddBeehiveTrap()
     {
-        int slot = FindRightmostEmptySlot(trapHotbar);
-
-        if (slot == -1)
-            return;
-
         if (beehiveTrapWeapon == null || beehiveTrapPrefab == null)
             return;
 
-        trapHotbar[slot] = beehiveTrapWeapon;
         beehiveTrapCount++;
     }
 
-    // Adds a magnifying glass trap to the rightmost available trap hotbar slot.
-    public void AddMagnifyingGlassTrap()
-    {
-        int slot = FindRightmostEmptySlot(trapHotbar);
-
-        if (slot == -1)
-            return;
-
-        if (magnifyingGlassTrapWeapon == null || magnifyingGlassTrapPrefab == null)
-            return;
-
-        trapHotbar[slot] = magnifyingGlassTrapWeapon;
-        magnifyingGlassTrapCount++;
-    }
-
-    // Adds a sprinkler trap to the rightmost available trap hotbar slot.
+    // Increases the number of sprinkler traps the player has.
     public void AddSprinklerTrap()
     {
-        int slot = FindRightmostEmptySlot(trapHotbar);
-
-        if (slot == -1)
-            return;
-
         if (sprinklerTrapWeapon == null || sprinklerTrapPrefab == null)
             return;
 
-        trapHotbar[slot] = sprinklerTrapWeapon;
         sprinklerTrapCount++;
     }
 
-    // Finds the last empty slot so newly added traps appear from right to left.
-    private int FindRightmostEmptySlot(GameObject[] hotbar)
+    // Increases the number of magnifying glass traps the player has.
+    public void AddMagnifyingGlassTrap()
     {
-        for (int i = hotbar.Length - 1; i >= 0; i--)
-        {
-            if (hotbar[i] == null)
-                return i;
-        }
+        if (magnifyingGlassTrapWeapon == null || magnifyingGlassTrapPrefab == null)
+            return;
 
-        return -1;
+        magnifyingGlassTrapCount++;
     }
 
     // Switches between the primary and trap hotbars.
@@ -368,10 +360,12 @@ public class PlayerWeaponsScript : MonoBehaviour
     // Checks whether a slot contains a weapon or a trap with remaining inventory.
     private bool CanUseSlot(int slot)
     {
-        if (slot < 0 || slot >= HotbarSize)
+        GameObject[] hotbar = ActiveHotbar;
+
+        if (slot < 0 || slot >= hotbar.Length)
             return false;
 
-        GameObject weapon = ActiveHotbar[slot];
+        GameObject weapon = hotbar[slot];
 
         if (weapon == null)
             return false;
@@ -399,15 +393,17 @@ public class PlayerWeaponsScript : MonoBehaviour
     // Cycles through the hotbar until a usable slot is found.
     private void CycleWeapons(int direction)
     {
+        GameObject[] hotbar = ActiveHotbar;
+
         if (currentSlot == -1)
         {
             SelectFirstAvailableSlot();
             return;
         }
 
-        for (int i = 1; i <= HotbarSize; i++)
+        for (int i = 1; i <= hotbar.Length; i++)
         {
-            int nextSlot = (currentSlot + direction * i + HotbarSize * 2) % HotbarSize;
+            int nextSlot = (currentSlot + direction * i + hotbar.Length * 2) % hotbar.Length;
 
             if (CanUseSlot(nextSlot))
             {
@@ -420,30 +416,26 @@ public class PlayerWeaponsScript : MonoBehaviour
     // Returns the display name of a weapon or trap for the hotbar UI.
     public string GetHotbarSlotName(int slot)
     {
-        if (slot < 0 || slot >= HotbarSize)
+        if (activeHotbar == 1)
+        {
+            switch (slot)
+            {
+                case 0: return "Launch Trap";
+                case 1: return "Pull Trap";
+                case 2: return "Beehive";
+                case 3: return "Sprinkler Trap";
+                case 4: return "Magnifying Glass";
+                default: return "";
+            }
+        }
+
+        if (slot < 0 || slot >= primaryHotbar.Length)
             return "";
 
-        GameObject weapon = ActiveHotbar[slot];
+        GameObject weapon = primaryHotbar[slot];
 
         if (weapon == null)
             return "";
-
-        TrapBaseScript trap = weapon.GetComponent<TrapBaseScript>();
-
-        if (trap is LaunchTrapScript)
-            return "Launch Trap";
-
-        if (trap is PullTrapScript)
-            return "Pull Trap";
-
-        if (trap is BeehiveTrapScript)
-            return "Beehive";
-
-        if (trap is MagnifyingGlassTrapScript)
-            return "Magnifying Glass";
-
-        if (trap is SprinklerTrapScript)
-            return "Sprinkler Trap";
 
         return weapon.name;
     }
@@ -452,6 +444,16 @@ public class PlayerWeaponsScript : MonoBehaviour
     public int GetCurrentHotbarSlot()
     {
         return currentSlot;
+    }
+
+    public bool IsTrapHotbarActive()
+    {
+        return activeHotbar == 1;
+    }
+
+    public int GetActiveHotbarSize()
+    {
+        return ActiveHotbar.Length;
     }
 
     public RangedWeaponScript GetCurrentRangedWeapon()
@@ -582,45 +584,45 @@ public class PlayerWeaponsScript : MonoBehaviour
     // Consumes one trap after placement and selects the next available slot.
     public void TrapPlacementConfirmed()
     {
-        if (currentSlot < 0)
+        if (activeHotbar != 1 || currentSlot < 0 || currentSlot >= trapHotbar.Length)
             return;
 
-        GameObject[] hotbar = ActiveHotbar;
-        GameObject weapon = hotbar[currentSlot];
+        switch (currentSlot)
+        {
+            case 0:
+                if (launchTrapCount > 0)
+                    launchTrapCount--;
+                else
+                    return;
+                break;
 
-        if (weapon == null)
-            return;
+            case 1:
+                if (pullTrapCount > 0)
+                    pullTrapCount--;
+                else
+                    return;
+                break;
 
-        TrapBaseScript trap = weapon.GetComponent<TrapBaseScript>();
+            case 2:
+                if (beehiveTrapCount > 0)
+                    beehiveTrapCount--;
+                else
+                    return;
+                break;
 
-        if (trap is LaunchTrapScript && launchTrapCount > 0)
-        {
-            launchTrapCount--;
-            hotbar[currentSlot] = null;
-        }
-        else if (trap is PullTrapScript && pullTrapCount > 0)
-        {
-            pullTrapCount--;
-            hotbar[currentSlot] = null;
-        }
-        else if (trap is BeehiveTrapScript && beehiveTrapCount > 0)
-        {
-            beehiveTrapCount--;
-            hotbar[currentSlot] = null;
-        }
-        else if (trap is MagnifyingGlassTrapScript && magnifyingGlassTrapCount > 0)
-        {
-            magnifyingGlassTrapCount--;
-            hotbar[currentSlot] = null;
-        }
-        else if (trap is SprinklerTrapScript && sprinklerTrapCount > 0)
-        {
-            sprinklerTrapCount--;
-            hotbar[currentSlot] = null;
-        }
-        else
-        {
-            return;
+            case 3:
+                if (sprinklerTrapCount > 0)
+                    sprinklerTrapCount--;
+                else
+                    return;
+                break;
+
+            case 4:
+                if (magnifyingGlassTrapCount > 0)
+                    magnifyingGlassTrapCount--;
+                else
+                    return;
+                break;
         }
 
         SelectFirstAvailableSlot();
