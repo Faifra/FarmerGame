@@ -79,7 +79,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 7.98
+  m_Height: 79.18
   m_Direction: 1
   m_Center: {x: 0, y: 3.55, z: 0}
 --- !u!1 &1430336036796024522

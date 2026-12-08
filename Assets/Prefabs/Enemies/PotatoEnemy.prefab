@@ -21,7 +21,6 @@ GameObject:
   - component: {fileID: -768668560543140595}
   - component: {fileID: -529690588637986179}
   - component: {fileID: 8572654886851399685}
-  - component: {fileID: 3611970352668413490}
   m_Layer: 6
   m_Name: PotatoEnemy
   m_TagString: BossBarCollection
@@ -101,6 +100,8 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 4433702172842913414}
   enemyType: 3
+  scaleFactor: 2
+  healthFactor: 4
   animator: {fileID: 6132044137381761766}
   deathAnimDuration: 2.5
   currentHealth: 0

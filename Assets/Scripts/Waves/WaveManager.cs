@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Handles waves by holding a list of all waves as scriptable objects, and a list of all spawners. 
@@ -20,6 +21,7 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private float prepPhaseTime = 30f;
     [SerializeField] private float prepTimer = 0f;
     [SerializeField] private bool isPrepPhase = false;
+    [SerializeField] private bool changePhase = false;
 
     [Header("Enemy Health Scaling")]
     [SerializeField] private int healthIncreasePerWave = 10;
@@ -28,10 +30,25 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private int wavesPerExtraLayer = 8;
     [SerializeField] private int healthPerExtraLayer = 70;
 
+    [Header("Infinite Mode Wave Settings")]
+    [SerializeField] private float additionalEnemies = 5f;
+    [SerializeField] private float waveScaleFactor = 1.05f;
+    [SerializeField] private List<GameObject> availableEnemies;
+
+    private List<WaveEnemy> infiniteWaveEnemies = new();
+
     public bool IsPrepPhase
     {
         get => isPrepPhase;
     }
+
+    public bool ChangePhase
+    {
+        set => changePhase = value;
+    }
+
+    [Header("References")]
+    [SerializeField] private GameManagerScript gameManager;
 
     private HashSet<EnemyType> firstEncounters = new(); //hashset has "unique" values so it can keep track of each unique type.
     //each time a unique enemy is added they become a "boss":
@@ -45,12 +62,18 @@ public class WaveManager : MonoBehaviour
 
     private void Start()
     {   
-        StartWave(); //start first wave immediately
+        StartWave(); //start first wave immediately, should change to prep timer instantly instead, so player can mentally prepare for a bit before game starts
     }
 
     private void Update()
     {
-        
+        if (isPrepPhase && changePhase) //if is prep phase     
+        {
+            StartWave();
+            changePhase = false;
+            isPrepPhase = false;
+        }
+
         if (isPrepPhase) //if is prep phase     
         {
             waveTimer = 0f; //reset wave timer so it doesnt continue during prep phase
@@ -61,7 +84,8 @@ public class WaveManager : MonoBehaviour
             {
                 isPrepPhase = false; //prep phase is over
                 prepTimer = 0f; //reset prep timer
-                StartWave(); //start wave
+
+                StartWave();
             }
         }
         else //when prep phase = false, we're in "wave phase" or something :P
@@ -77,26 +101,36 @@ public class WaveManager : MonoBehaviour
             }
         }
 
-        if (currentWaveIndex >= waves.Count && enemiesRemaining <= 0)
+        if (currentWaveIndex >= waves.Count && enemiesRemaining <= 0 && !gameManager.infiniteMode)
         {
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-            GameManagerScript.LoadScene("Main");
+            AskPlayerToContinuePlaying();
+            //Cursor.lockState = CursorLockMode.None;
+            //Cursor.visible = true;
+            //GameManagerScript.LoadScene("Main");
+            //SceneManager.GetActiveScene();
         }
     }
 
     private void StartWave()
     {
-        if (currentWaveIndex >= waves.Count)
-        {
-            return;
-        }
+        List<WaveEnemy> currentWaveEnemies;
 
-        WaveSO currentWave = waves[currentWaveIndex];
+        if (gameManager.infiniteMode)
+        {
+            GenerateInfiniteWaves();
+
+            currentWaveEnemies = infiniteWaveEnemies;
+        }
+        else
+        {
+            if (currentWaveIndex >= waves.Count) return;
+
+            currentWaveEnemies = waves[currentWaveIndex].enemies;
+        }
 
         HashSet<EnemyType> typesInWave = new(); //counts each enemy type only once per wave.
 
-        foreach (WaveEnemy waveEnemy in currentWave.enemies)
+        foreach (WaveEnemy waveEnemy in currentWaveEnemies)
         {
             EnemyHealthScript prefabHealth =
                 waveEnemy.enemyPrefab.GetComponent<EnemyHealthScript>();
@@ -115,7 +149,7 @@ public class WaveManager : MonoBehaviour
 
         int spawnerIndex = 0;
 
-        foreach (WaveEnemy enemy in currentWave.enemies)
+        foreach (WaveEnemy enemy in currentWaveEnemies)
         {
             for (int i = 0; i < enemy.amount; i++)
             {
@@ -127,7 +161,7 @@ public class WaveManager : MonoBehaviour
                 //we do this because this script uses the EnemyType enum to identify which type of enemy is spawning. 
                 //this allows us to track unique encounters, hashset is only able to store one of each unique type, so if a new type is added to hashset
                 //we can turn that enemy into a boss, if it already exists nothing will happen.
-                Debug.Log($"enemies left of current wave: {currentWave.enemies.Count}");
+                Debug.Log($"enemies left of current wave: {currentWaveEnemies.Count}");
 
                 if (enemyHealth != null)
                 {
@@ -197,7 +231,8 @@ public class WaveManager : MonoBehaviour
         if (health == null)
             return;
 
-        health.MaxHealth *= 3;
+        health.MaxHealth *= (int)health.HealthFactor;
+        enemy.transform.localScale *= health.ScaleFactor;
         
         enemy.AddComponent<BossUIHelperScript>();
 
@@ -206,6 +241,55 @@ public class WaveManager : MonoBehaviour
     public bool TenSecondsLeft()
     {
         return prepTimer + 10 > prepPhaseTime;
+    }
+
+    private void AskPlayerToContinuePlaying()
+    {
+        gameManager.GameFinishedMenu();
+    }
+
+    public void InitializeInfiniteMode()
+    {
+        WaveSO lastWave = waves[waves.Count - 1];
+
+        foreach (WaveEnemy enemy in lastWave.enemies)
+        {
+            infiniteWaveEnemies.Add(new WaveEnemy
+            {
+                enemyPrefab = enemy.enemyPrefab,
+                amount = enemy.amount
+            });
+        }
+    }
+
+    private void GenerateInfiniteWaves()
+    {
+        int enemiesToAdd = Mathf.FloorToInt(additionalEnemies);
+
+        for (int i = 0; i < enemiesToAdd; i++)
+        {
+            int randomIndex = Random.Range(0, availableEnemies.Count);
+
+            GameObject selectedEnemy = availableEnemies[randomIndex];
+
+            int index = infiniteWaveEnemies.FindIndex(enemy => enemy.enemyPrefab == selectedEnemy);
+
+            if (index != -1)
+            {
+                infiniteWaveEnemies[index].amount++;
+            }
+            else
+            {
+                infiniteWaveEnemies.Add(new WaveEnemy
+                {
+                    enemyPrefab = selectedEnemy,
+                    amount = 1
+                });
+            }
+        }
+
+        additionalEnemies *= waveScaleFactor;
+        Debug.Log($"additional enemies: {additionalEnemies} is it prep phase?: {isPrepPhase}");
     }
 
 }

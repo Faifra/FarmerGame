@@ -2,6 +2,7 @@ using JetBrains.Annotations;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Manages enemy health, damage feedback, knockback, and death.
@@ -31,6 +32,10 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
     [Header("Enemy Information")]
     [SerializeField] private EnemyType enemyType;
+    [SerializeField] private float scaleFactor;
+    [SerializeField] private float healthFactor;
+    public float HealthFactor => healthFactor;
+    public float ScaleFactor => scaleFactor;
 
     [Header("Anim")]
     [SerializeField] private Animator animator;
@@ -43,15 +48,22 @@ public abstract class EnemyHealthScript : MonoBehaviour
         set => maxHealth = value;
     }
 
+    // Check if its tutorial level
+    [SerializeField] private bool isTutorial = false;
+
     // Current health shared with derived enemy classes
     [SerializeField] protected int currentHealth;
 
     public bool IsDead => isDead;
 
+    [Header("Sound effect")]
+    [SerializeField] private AudioClip[] hitSoundEffects;
+
     // References to additional enemy components.
     private EnemyDropsScript dropsScript;
     private int bonusDropsOnDeath;
     private WaveManager waveManager;
+    private TutorialWaveManager tutorialWaveManager;
     protected MoveTo moveTo;
 
     // Tracks death state and any active knockback coroutine.
@@ -64,9 +76,12 @@ public abstract class EnemyHealthScript : MonoBehaviour
     // Initializes health and caches component references.
     protected virtual void Start()
     {
+        isTutorial = SceneManager.GetActiveScene().name == "Tutorial";
+        
         currentHealth = maxHealth;
         dropsScript = GetComponent<EnemyDropsScript>();
         waveManager = FindFirstObjectByType<WaveManager>();
+        tutorialWaveManager = FindFirstObjectByType<TutorialWaveManager>();
         moveTo = GetComponent<MoveTo>();
     }
 
@@ -152,7 +167,23 @@ public abstract class EnemyHealthScript : MonoBehaviour
 
         DamageNumberScript number = Instantiate(damageNumberPrefab, spawnPosition, Quaternion.identity);
 
+        // Sound effectsstr
+        StartCoroutine(StartSFX());
+
         number.Initialize(damage);
+    }
+
+    private IEnumerator StartSFX()
+    {
+        while (true)
+        {
+            Debug.Log("Hello");
+            int index = Random.Range(0, hitSoundEffects.Length);
+            AudioClip clip = hitSoundEffects[index];
+            AudioManager.instance.PlaySFX(clip, GameManagerScript.GetMaxSFXVolume());
+            yield return new WaitForSeconds(clip.length);
+            break;
+        }
     }
 
     // Applies damage and interrupts enemy movement with knockback.
@@ -220,7 +251,7 @@ public abstract class EnemyHealthScript : MonoBehaviour
         currentHealth -= finalDamage;
 
         ShowDamageNumber(finalDamage);
-        Debug.Log($"current health: {currentHealth}");
+        //Debug.Log($"current health: {currentHealth}");
 
         if (currentHealth <= 0)
             Die();
@@ -260,6 +291,11 @@ public abstract class EnemyHealthScript : MonoBehaviour
         if (waveManager != null)
         {
             waveManager.EnemyDied();
+        }
+
+        if (tutorialWaveManager != null)
+        {
+            tutorialWaveManager.EnemyDied();
         }
 
         if (GetComponent<BossUIHelperScript>())

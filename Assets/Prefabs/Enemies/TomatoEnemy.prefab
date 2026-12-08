@@ -5016,7 +5016,14 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 1667571800918076872}
   enemyType: 0
+  scaleFactor: 5
+  healthFactor: 3
+  animator: {fileID: 0}
+  deathAnimDuration: 2
+  isTutorial: 0
   currentHealth: 0
+  hitSoundEffects:
+  - {fileID: 8300000, guid: 537b63d8d2a5fd8428332df6580942dd, type: 3}
 --- !u!114 &298646653621758668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5051,6 +5058,7 @@ MonoBehaviour:
   flankDistance: 8
   flankAngleVariation: 20
   flankDistanceVariation: 1.5
+  animator: {fileID: 0}
   goal: {fileID: 0}
   increaseSpeedRange: 50
 --- !u!54 &1020916795804590473

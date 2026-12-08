@@ -1,3 +1,4 @@
+using Microsoft.Unity.VisualStudio.Editor;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -18,6 +19,13 @@ public class PlayerCollisionScript : MonoBehaviour
     [SerializeField] private float dutchSmoothTime = 0.2f;
     [SerializeField] private float dutchAngle = 25f;
 
+    [Header("Pushback settings")]
+    [SerializeField] private float pushbackForce = 250f;
+    [SerializeField] private float pushbackRadius = 10f;
+
+    [Header("Damage UI")]
+    [SerializeField] private GameObject damageUI;
+
     [Header("Debug")]
     [SerializeField] private bool toggleCameraDutch;
     [SerializeField]
@@ -26,14 +34,13 @@ public class PlayerCollisionScript : MonoBehaviour
     // ==========================================//
 
     private static Vector3 playerPosition;
-    private static bool playerCollidingWithWall = false;
 
     public static bool playerWallRunning;
     
     private float currentDutch;
     private float dutchVelocity;
     private float targetDutch;
-
+    
     // ==========================================//
 
     void Start()
@@ -66,19 +73,17 @@ public class PlayerCollisionScript : MonoBehaviour
 
     // ==========================================//
 
-    void OnCollisionEnter(Collision collision)
-    {
-        if (!collision.gameObject.CompareTag("WallRun")) // If we don't wall run
-        {
-            if(collision.GetContact(0).normal != Vector3.up && collision.GetContact(0).normal != Vector3.down) // and we aren't on the ground
-            {
-                playerCollidingWithWall = true;
-            }
-        }
-    }
-
     void OnCollisionStay(Collision collision)
     {
+        if (collision.gameObject.layer == 6)
+        {
+            if(gameObject.TryGetComponent<PlayerMovementScript>(out PlayerMovementScript move))
+            {
+                move.GetComponent<Rigidbody>().AddExplosionForce(pushbackForce, collision.GetContact(0).point, pushbackRadius);
+                damageUI.SetActive(true);
+            }
+        }
+
         if (!collision.gameObject.CompareTag("WallRun") || !toggleCameraDutch)
         {
             targetDutch = 0;
@@ -87,7 +92,7 @@ public class PlayerCollisionScript : MonoBehaviour
         {
             Vector3 normal = collision.GetContact(0).normal;
 
-            if(Mathf.Abs(normal.y) > 0.9f)
+            if(Mathf.Abs(normal.y) > 0.999f)
             {
                 targetDutch = 0;
                 return;
@@ -126,23 +131,20 @@ public class PlayerCollisionScript : MonoBehaviour
 
     void OnCollisionExit(Collision collision)
     {
+        if (collision.gameObject.layer == 6)
+        {
+            damageUI.SetActive(false);
+        }
+
         if (collision.gameObject.CompareTag("WallRun"))
         {
             playerWallRunning = false;
             CameraScript.SetCameraDutch(0);
         }
-        else
-        {
-            playerCollidingWithWall = false;
-        }
     }
 
     // ==========================================//
 
-    public static bool isCollidingWithWall()
-    {
-        return playerCollidingWithWall;
-    }
 
     public static bool isGrounded()
     {
@@ -155,7 +157,6 @@ public class PlayerCollisionScript : MonoBehaviour
                 Debug.DrawRay(playerPosition, -hit.normal * hit.distance, Color.red); 
 
             PlayerMovementScript.jumpTimer = 0;
-            playerCollidingWithWall = false;
             return true;
         }
         else

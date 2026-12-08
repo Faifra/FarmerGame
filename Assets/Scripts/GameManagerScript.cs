@@ -20,10 +20,15 @@ public class GameManagerScript : MonoBehaviour
     [Header("PauseMenu")]
     [SerializeField] private GameObject pauseMenu;
 
+    [Header("Ref")]
+    [SerializeField] private GameObject gameFinishedMenu;
+    [SerializeField] private WaveManager waveManager;
+
     private static int playerHP;
     private static int maximumHP;
     private static float playerStamina;
     private static float maxStamina;
+    public bool infiniteMode = false;
 
     private UpgradeManagerScript upgradeManager;
     private Coroutine healthRegenerationCoroutine;
@@ -45,6 +50,12 @@ public class GameManagerScript : MonoBehaviour
     private InputAction pauseAction;
 
     private int menuClosedFrame = -1;
+    [Header("Volume Settings")]
+    private static float maxVolume = 1;
+    private static float maxMusicVolume = .25f;
+    private static float maxSFXVolume = 1;
+
+
 
     private void Awake()
     {
@@ -81,7 +92,9 @@ public class GameManagerScript : MonoBehaviour
             if (upgradeManager != null)
                 upgradeManager.ResetUpgrades();
 
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("Main");
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
         }
 
         if (isStunned)
@@ -111,6 +124,17 @@ public class GameManagerScript : MonoBehaviour
         {
             PauseGame();
         }
+    }
+
+
+    public static float GetMaxMusicVolume()
+    {
+        return maxVolume * maxMusicVolume;
+    }
+
+    public static float GetMaxSFXVolume()
+    {
+        return maxVolume * maxSFXVolume;
     }
 
     public static void SetHP(int newhp)
@@ -217,6 +241,7 @@ public class GameManagerScript : MonoBehaviour
             return;
 
         pauseMenuOpen = true;
+
         pauseMenu.SetActive(true);
         UpdateGamePauseState();
     }
@@ -301,5 +326,27 @@ public class GameManagerScript : MonoBehaviour
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
+    }
+
+    public void GameFinishedMenu()
+    {
+        if (gameFinishedMenu == null) return;
+
+        gameFinishedMenu.SetActive(true);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        Time.timeScale = 0;
+    }
+
+    public void ContinuePlayingInfinitely()
+    {
+        Debug.Log("infinite mode ACTIVATED :P");
+        gameFinishedMenu.SetActive(false);
+        waveManager.InitializeInfiniteMode();
+        infiniteMode = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+        Time.timeScale = 1;
+
     }
 }

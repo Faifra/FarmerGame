@@ -5187,6 +5187,10 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 8763984447735584}
   enemyType: 6
+  scaleFactor: 3
+  healthFactor: 2
+  animator: {fileID: 0}
+  deathAnimDuration: 2
   currentHealth: 0
 --- !u!114 &7496189725551747925
 MonoBehaviour:
