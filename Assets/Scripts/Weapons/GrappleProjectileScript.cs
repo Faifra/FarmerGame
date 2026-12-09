@@ -1,12 +1,14 @@
-
 using UnityEngine;
 
 /// <summary>
-/// Detects enemy hits and attaches the player's grapple.
+/// Detects enemy and environment hits and attaches the player's grapple.
 /// </summary>
 public class GrappleProjectileScript : MonoBehaviour
 {
     [SerializeField] private float lifetime = 3f;
+
+    [Header("Collision")]
+    [SerializeField] private LayerMask environmentLayers;
 
     private GrappleControllerScript grappleController;
     private bool hasHit;
@@ -24,13 +26,24 @@ public class GrappleProjectileScript : MonoBehaviour
 
         EnemyHealthScript enemy = other.GetComponentInParent<EnemyHealthScript>();
 
-        if (enemy == null)
+        if (enemy != null)
+        {
+            hasHit = true;
+
+            if (grappleController != null)
+                grappleController.AttachToEnemy(enemy);
+
+            Destroy(gameObject);
+            return;
+        }
+
+        if (((1 << other.gameObject.layer) & environmentLayers.value) == 0)
             return;
 
         hasHit = true;
 
         if (grappleController != null)
-            grappleController.AttachToEnemy(enemy);
+            grappleController.AttachToEnvironment(transform.position);
 
         Destroy(gameObject);
     }

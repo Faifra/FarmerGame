@@ -8,7 +8,10 @@ public class GameManagerScript : MonoBehaviour
     [Header("Player Health")]
     [SerializeField] private int maxHP = 100;
     [SerializeField] private int startingHP = 100;
-    
+
+    [Header("Player Invulnerability")]
+    [SerializeField] private float grappleInvulnerabilityDuration = 0.5f;
+
     [Header("Stun Options")]
     [SerializeField] private static bool isStunned = false;
     [SerializeField] private static bool immuneToStun = false;
@@ -42,6 +45,10 @@ public class GameManagerScript : MonoBehaviour
 
     public static GameManagerScript instance { get; private set; }
     public static int MaxHP => maximumHP;
+
+    private static float invulnerabilityTimer;
+    public static bool IsInvulnerable => invulnerabilityTimer > 0f;
+
     public bool IsStunned => isStunned;
     
     private PlayerMovementScript playerMovementScript;
@@ -72,6 +79,8 @@ public class GameManagerScript : MonoBehaviour
         maximumHP = Mathf.Max(1, maxHP);
         playerHP = Mathf.Clamp(startingHP, 0, maximumHP);
 
+        invulnerabilityTimer = 0f;
+
         isStunned = false;
         immuneToStun = false;
 
@@ -85,9 +94,12 @@ public class GameManagerScript : MonoBehaviour
 
     void Update()
     {
+        if (invulnerabilityTimer > 0f)
+        {
+            invulnerabilityTimer -= Time.deltaTime;
+        }
 
-
-        if(playerHP <= 0) // Reload level when we die
+        if (playerHP <= 0) // Reload level when we die
         {
             if (upgradeManager != null)
                 upgradeManager.ResetUpgrades();
@@ -217,6 +229,10 @@ public class GameManagerScript : MonoBehaviour
         healthRegenerationCoroutine = null;
     }
 
+    public static void GrantInvulnerability(float duration)
+    {
+        invulnerabilityTimer = Mathf.Max(invulnerabilityTimer, duration);
+    }
 
     // Helper methods
     public static void ExitGame()

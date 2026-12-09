@@ -20,7 +20,11 @@ public class GrappleControllerScript : MonoBehaviour
     [SerializeField] private GrappleUpgradeScript grappleUpgrades;
 
     [Header("Visuals")]
-    [SerializeField] private LineRenderer tetherLine;
+    [SerializeField] private GameObject tetherLinePrefab;
+    [SerializeField] private Transform tetherOrigin;
+
+    private LineRenderer tetherLine;
+    private GameObject tetherLineInstance;
 
     private InputAction attackAction;
     private InputAction pullEnemyAction;
@@ -35,10 +39,14 @@ public class GrappleControllerScript : MonoBehaviour
     private float tetherTimer;
     private bool tethered;
     private bool pullingEnemy;
+    private bool hasStartedPulling;
     private bool enemyWasAgentEnabled;
 
     private GrapplingWeaponScript grappleWeapon;
     public bool IsTethered => tethered;
+
+    private bool tetheredToEnvironment;
+    private Vector3 environmentAnchor;
 
     private void Awake()
     {
@@ -65,29 +73,46 @@ public class GrappleControllerScript : MonoBehaviour
             return;
         }
 
-        if (attackAction != null && attackAction.IsPressed())
+        bool pullingPlayer = attackAction != null && attackAction.IsPressed();
+        bool pullingEnemyInput = pullEnemyAction != null && pullEnemyAction.IsPressed();
+
+        bool isPulling = tetheredToEnvironment ? pullingPlayer : pullingPlayer || pullingEnemyInput;
+
+        if (isPulling)
+            hasStartedPulling = true;
+
+        if (hasStartedPulling && !isPulling)
         {
-            pullingEnemy = false;
-            playerMovement.SetGrappleMovement(true);
+            EndTether(false);
+            return;
         }
-        else if (pullEnemyAction != null && pullEnemyAction.IsPressed())
-        {
-            pullingEnemy = true;
-            playerMovement.SetGrappleMovement(false);
-        }
-        else
-        {
-            pullingEnemy = false;
-            playerMovement.SetGrappleMovement(false);
-        }
+
+        pullingEnemy = !tetheredToEnvironment && pullingEnemyInput;
+
+        if (playerMovement != null)
+            playerMovement.SetGrappleMovement(pullingPlayer);
 
         UpdateTetherLine();
     }
 
     private void FixedUpdate()
     {
-        if (!tethered || tetheredEnemy == null)
+        if (!tethered)
             return;
+
+        if (tetheredToEnvironment)
+        {
+            if (attackAction != null && attackAction.IsPressed())
+                PullPlayer();
+
+            return;
+        }
+
+        if (tetheredEnemy == null)
+        {
+            EndTether(false);
+            return;
+        }
 
         if (pullingEnemy)
         {
@@ -117,18 +142,19 @@ public class GrappleControllerScript : MonoBehaviour
 
         tetherTimer = 0f;
         tethered = true;
+        hasStartedPulling = false;
         pullingEnemy = false;
+        tetheredToEnvironment = false;
 
-        if (tetherLine != null)
-        {
-            tetherLine.enabled = true;
-            tetherLine.positionCount = 2;
-        }
+        CreateTetherLine();
+        UpdateTetherLine();
     }
 
     private void PullPlayer()
     {
-        Vector3 direction = tetheredEnemy.transform.position - transform.position;
+        Vector3 targetPosition = tetheredToEnvironment ? environmentAnchor : tetheredEnemy.transform.position;
+
+        Vector3 direction = targetPosition - transform.position;
 
         if (direction.sqrMagnitude < 0.01f)
             return;
@@ -169,13 +195,36 @@ public class GrappleControllerScript : MonoBehaviour
         }
     }
 
-    private void UpdateTetherLine()
+    private void CreateTetherLine()
     {
-        if (tetherLine == null || tetheredEnemy == null)
+        if (tetherLineInstance != null)
+            Destroy(tetherLineInstance);
+
+        if (tetherLinePrefab == null)
             return;
 
-        tetherLine.SetPosition(0, transform.position);
-        tetherLine.SetPosition(1, tetheredEnemy.transform.position);
+        tetherLineInstance = Instantiate(tetherLinePrefab);
+        tetherLine = tetherLineInstance.GetComponent<LineRenderer>();
+
+        if (tetherLine != null)
+        {
+            tetherLine.positionCount = 2;
+            tetherLine.useWorldSpace = true;
+            tetherLine.enabled = true;
+        }
+    }
+
+    private void UpdateTetherLine()
+    {
+        if (tetherLine == null)
+            return;
+
+        Vector3 startPosition = tetherOrigin != null ? tetherOrigin.position : transform.position;
+
+        Vector3 targetPosition = tetheredToEnvironment ? environmentAnchor : tetheredEnemy != null ? tetheredEnemy.transform.position : startPosition;
+
+        tetherLine.SetPosition(0, startPosition);
+        tetherLine.SetPosition(1, targetPosition);
     }
 
     public void OnWeaponSwitch()
@@ -213,11 +262,14 @@ public class GrappleControllerScript : MonoBehaviour
         if (!tethered)
             return;
 
+        GameManagerScript.GrantInvulnerability(0.5f);
+
         EnemyHealthScript previousEnemy = tetheredEnemy;
 
         tethered = false;
         pullingEnemy = false;
         tetheredEnemy = null;
+        tetheredToEnvironment = false;
 
         if (playerMovement != null)
             playerMovement.SetGrappleMovement(false);
@@ -227,8 +279,12 @@ public class GrappleControllerScript : MonoBehaviour
             enemyAgent.isStopped = false;
         }
 
-        if (tetherLine != null)
-            tetherLine.enabled = false;
+        if (tetherLineInstance != null)
+        {
+            Destroy(tetherLineInstance);
+            tetherLineInstance = null;
+            tetherLine = null;
+        }
 
         if (switchedWeapon && previousEnemy != null)
         {
@@ -251,6 +307,32 @@ public class GrappleControllerScript : MonoBehaviour
 
         enemyBody = null;
         enemyAgent = null;
+    }
+
+    public void AttachToEnvironment(Vector3 position)
+    {
+        if (playerBody == null)
+            return;
+
+        grappleWeapon = FindFirstObjectByType<GrapplingWeaponScript>();
+
+        if (tethered)
+            EndTether(false);
+
+        tetheredEnemy = null;
+        enemyBody = null;
+        enemyAgent = null;
+
+        environmentAnchor = position;
+        tetheredToEnvironment = true;
+
+        tetherTimer = 0f;
+        tethered = true;
+        hasStartedPulling = false;
+        pullingEnemy = false;
+
+        CreateTetherLine();
+        UpdateTetherLine();
     }
 
     private void OnDisable()

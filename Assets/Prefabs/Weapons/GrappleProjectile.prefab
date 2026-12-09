@@ -154,3 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrappleProjectileScript
   lifetime: 5
+  environmentLayers:
+    serializedVersion: 2
+    m_Bits: 128
