@@ -1,6 +1,7 @@
 using UnityEngine.InputSystem;
 using Unity.Mathematics;
 using UnityEngine;
+using System;
 
 public class WeaponSwayBobScript : MonoBehaviour
 {
@@ -42,6 +43,8 @@ public class WeaponSwayBobScript : MonoBehaviour
 
     void WeaponSway()
     {
+        float verticalVel = rb.linearVelocity.y ;
+
         // get mouse input
         float mouseX = InputSystem.actions.FindAction("Look").ReadValue<Vector2>().normalized.x * multiplier;
         float mouseY = InputSystem.actions.FindAction("Look").ReadValue<Vector2>().normalized.y * multiplier;
@@ -50,26 +53,22 @@ public class WeaponSwayBobScript : MonoBehaviour
         Quaternion rotationX = Quaternion.AngleAxis(-mouseY, Vector3.right);
         Quaternion rotationY = Quaternion.AngleAxis(mouseX, Vector3.up);
 
-        Quaternion targetRotation = rotationX * rotationY;
+        // calculate jump position
+        float targetY = verticalVel * swayAmount;
+        targetY = Mathf.Clamp(targetY, -maxSway, maxSway);
+        Vector3 targetPos = initialLocalPos + new Vector3(0f, targetY, 0f);
+
+        // calculate jump rotation
+        float targetPitch = -verticalVel * tiltAmount;
+        targetPitch = Mathf.Clamp(targetPitch, -maxTilt, maxTilt);
+        Quaternion targetRotation = rotationX * rotationY * Quaternion.Euler(targetPitch, 0f, 0f);
 
         // rotate 
         transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRotation, smooth * Time.deltaTime);
-    }
 
-    void JumpSway()
-    {
-        float verticalVel = rb.linearVelocity.y ;
-
-        float targetY = Mathf.Clamp(-verticalVel * swayAmount, -maxSway, maxSway);
-        Vector3 targetPos = initialLocalPos + new Vector3(0f, targetY, 0f);
-
-        float targetPitch = Mathf.Clamp(-verticalVel * tiltAmount, -maxTilt, maxTilt);
-        Quaternion targetRot = initialLocalRot * Quaternion.Euler(targetPitch, 0f, 0f);
-
+        // transform
         transform.localPosition = Vector3.Lerp(transform.localPosition, targetPos, Time.deltaTime * smoothSpeed);
-        transform.localRotation = Quaternion.Slerp(transform.localRotation, targetRot, Time.deltaTime * smoothSpeed);
     }
-
 
     Vector3 bobPosition;
     Vector3 bobEulerRotation;
@@ -95,7 +94,7 @@ public class WeaponSwayBobScript : MonoBehaviour
     void Update()
     {
         WeaponSway();
-        JumpSway();
+        //JumpSway();
         WeaponBob();
     }
 
