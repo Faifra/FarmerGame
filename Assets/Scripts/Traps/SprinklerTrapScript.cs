@@ -39,6 +39,19 @@ public class SprinklerTrapScript : TrapBaseScript, IInteractableScript
     private float damageTimer;
     private bool trapPlaced;
 
+    private void Awake()
+    {
+        if (waterSprayA != null)
+        {
+            waterSprayA.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        if (waterSprayB != null)
+        {
+            waterSprayB.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+    }
+
     public void InitializePlacedSprinkler()
     {
         trapPlaced = true;

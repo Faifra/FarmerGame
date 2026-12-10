@@ -4849,9 +4849,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b5c2eb85940df46907d228013e5788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BeeSwarmScript
-  moveSpeed: 5
+  moveSpeed: 10
   attackDistance: 1.5
   returnDistance: 0.2
-  damagePerTick: 15
+  damagePerTick: 20
   damageInterval: 0.5
-  maximumTotalDamage: 150
