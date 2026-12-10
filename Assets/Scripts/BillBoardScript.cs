@@ -2,12 +2,20 @@ using UnityEngine;
 
 public class BillBoardScript : MonoBehaviour
 {
-
     [SerializeField] private Vector3 offset;
-    
-    void Update()
+
+    private void LateUpdate()
     {
-	    gameObject.transform.LookAt(Camera.allCameras[0].transform);
-        gameObject.transform.Rotate(offset);
+        Camera playerCamera = Camera.main;
+
+        if (playerCamera == null)
+            return;
+
+        transform.rotation = Quaternion.LookRotation(
+            playerCamera.transform.position - transform.position,
+            playerCamera.transform.up
+        );
+
+        transform.Rotate(offset);
     }
 }
