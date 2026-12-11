@@ -187,6 +187,17 @@ public class PlayerMovementScript : MonoBehaviour
 
     private void FixedUpdate()
     {
+        
+        // Sprinting Particle System
+        if(playerRigidBody.linearVelocity.magnitude > 10 || isDashing)
+        {
+            sprintingParticleSystem.SetActive(true);
+        }
+        else
+        {
+            sprintingParticleSystem.SetActive(false);
+        }
+
         if (grappleMovementActive)
             return;
 
@@ -234,6 +245,7 @@ public class PlayerMovementScript : MonoBehaviour
             shouldJump = false;
             jumpsLeft--;
         }
+
     }
 
     // ==========================================
@@ -375,8 +387,6 @@ public class PlayerMovementScript : MonoBehaviour
 
                 CameraScript.SetCameraFOV(Mathf.MoveTowards(CameraScript.GetCameraFov(), maxFOV + playerRunFOV, playerRunTimerRate * Time.fixedDeltaTime));
             }
-
-            sprintingParticleSystem.SetActive(true);
         }
         else
         {
@@ -388,8 +398,6 @@ public class PlayerMovementScript : MonoBehaviour
             }
 
             CameraScript.SetCameraFOV(Mathf.MoveTowards(CameraScript.GetCameraFov(), maxFOV, playerRunTimerRate * Time.fixedDeltaTime));
-
-            sprintingParticleSystem.SetActive(false);
         }
     }
 
