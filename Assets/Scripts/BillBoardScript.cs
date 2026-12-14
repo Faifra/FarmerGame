@@ -11,10 +11,7 @@ public class BillBoardScript : MonoBehaviour
         if (playerCamera == null)
             return;
 
-        transform.rotation = Quaternion.LookRotation(
-            playerCamera.transform.position - transform.position,
-            playerCamera.transform.up
-        );
+        transform.rotation = Quaternion.LookRotation(playerCamera.transform.position - transform.position, playerCamera.transform.up);
 
         transform.Rotate(offset);
     }

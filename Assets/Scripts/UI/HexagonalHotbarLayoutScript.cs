@@ -26,36 +26,61 @@ public class HexagonalHotbarLayoutScript : MonoBehaviour
 
     public void ArrangeSlots()
     {
+        ArrangeSlots(-1);
+    }
+
+    public void ArrangeSlots(int occupiedMask)
+    {
         if (slots == null || slots.Length == 0)
             return;
 
-        int topCount = Mathf.Clamp(slotsOnTopRow, 1, slots.Length);
-        int bottomCount = slots.Length - topCount;
+        int activeCount = 0;
 
-        float topWidth = (topCount - 1) * horizontalSpacing;
-        float bottomWidth = (bottomCount - 1) * horizontalSpacing;
+        for (int i = 0; i < slots.Length; i++)
+        {
+            if (slots[i] != null && (occupiedMask == -1 || (occupiedMask & (1 << i)) != 0))
+            {
+                activeCount++;
+            }
+        }
+
+        int topCount = Mathf.Min(slotsOnTopRow, activeCount);
+        int positionIndex = 0;
 
         for (int i = 0; i < slots.Length; i++)
         {
             RectTransform slot = slots[i];
 
-            if (slot == null)
+            if (slot == null || (occupiedMask != -1 && (occupiedMask & (1 << i)) == 0))
                 continue;
 
+            bool isTopRow = positionIndex < topCount;
+
+            int indexInRow = isTopRow ? positionIndex : positionIndex - topCount;
+
+            int bottomCapacity = slots.Length - slotsOnTopRow;
+
+            float rowWidth;
+            float x;
+            float y;
+
+            if (isTopRow)
+            {
+                rowWidth = (topCount - 1) * horizontalSpacing;
+                x = -rowWidth * 0.5f + indexInRow * horizontalSpacing;
+                y = verticalSpacing * 0.5f;
+            }
+            else
+            {
+                rowWidth = (bottomCapacity - 1) * horizontalSpacing;
+                x = -rowWidth * 0.5f + indexInRow * horizontalSpacing;
+                y = -verticalSpacing * 0.5f;
+            }
+
             slot.sizeDelta = new Vector2(slotWidth, slotHeight);
-
-            bool isTopRow = i < topCount;
-
-            int indexInRow = isTopRow ? i : i - topCount;
-            int rowCount = isTopRow ? topCount : bottomCount;
-
-            float rowWidth = (rowCount - 1) * horizontalSpacing;
-
-            float x = -rowWidth * 0.5f + indexInRow * horizontalSpacing;
-
-            float y = isTopRow ? verticalSpacing * 0.5f : -verticalSpacing * 0.5f;
-
             slot.anchoredPosition = new Vector2(x, y);
+
+            positionIndex++;
         }
     }
 }

@@ -10,6 +10,7 @@ public class HotbarUIScript : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private PlayerWeaponsScript playerWeapons;
+    [SerializeField] private HexagonalHotbarLayoutScript weaponHotbarLayout;
 
     [Header("Weapon Hotbar Slots (1 to 9)")]
     [SerializeField] private GameObject[] weaponSlotObjects;
@@ -36,6 +37,7 @@ public class HotbarUIScript : MonoBehaviour
 
     private InputAction toggleHotbarAction;
     private float pressedTimer;
+    private int lastWeaponLayoutMask = -1;
 
     private void Start()
     {
@@ -59,28 +61,49 @@ public class HotbarUIScript : MonoBehaviour
 
         bool trapsActive = playerWeapons.IsTrapHotbarActive();
 
-        GameObject[] activeObjects = trapsActive ? trapSlotObjects : weaponSlotObjects;
-        TextMeshProUGUI[] activeLabels = trapsActive ? trapSlotLabels : weaponSlotLabels;
+        if (!trapsActive && weaponHotbarLayout != null)
+        {
+            int occupiedMask = 0;
+            int displayPosition = 0;
 
+            for (int i = 0; i < weaponSlotObjects.Length; i++)
+            {
+                bool occupied = playerWeapons.HasWeaponInSlot(i);
+
+                if (occupied)
+                {
+                    occupiedMask |= 1 << i;
+                    displayPosition++;
+
+                    if (weaponSlotLabels != null &&
+                        i < weaponSlotLabels.Length &&
+                        weaponSlotLabels[i] != null)
+                    {
+                        weaponSlotLabels[i].text = displayPosition.ToString();
+                    }
+                }
+            }
+
+            if (occupiedMask != lastWeaponLayoutMask)
+            {
+                weaponHotbarLayout.ArrangeSlots(occupiedMask);
+                lastWeaponLayoutMask = occupiedMask;
+            }
+        }
+
+        GameObject[] activeObjects = trapsActive ? trapSlotObjects : weaponSlotObjects;
         GameObject[] inactiveObjects = trapsActive ? weaponSlotObjects : trapSlotObjects;
 
         SetSlotsInactive(inactiveObjects);
 
-        if (activeObjects == null || activeLabels == null)
-            return;
-
-        for (int i = 0; i < activeObjects.Length; i++)
+        if (activeObjects != null)
         {
-            string weaponName = playerWeapons.GetHotbarSlotName(i);
-
-            bool isOccupied = trapsActive || !string.IsNullOrEmpty(weaponName);
-
-            if (activeObjects[i] != null && activeObjects[i].activeSelf != isOccupied)
-                activeObjects[i].SetActive(isOccupied);
-
-            if (i < activeLabels.Length && activeLabels[i] != null)
+            for (int i = 0; i < activeObjects.Length; i++)
             {
-                activeLabels[i].text = isOccupied ? (i + 1) + "\n" + weaponName : "";
+                bool isOccupied = trapsActive || playerWeapons.HasWeaponInSlot(i);
+
+                if (activeObjects[i] != null && activeObjects[i].activeSelf != isOccupied)
+                    activeObjects[i].SetActive(isOccupied);
             }
         }
 
