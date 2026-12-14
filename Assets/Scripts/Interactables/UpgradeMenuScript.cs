@@ -306,7 +306,7 @@ public class UpgradeMenuScript : MonoBehaviour
         InitializeUpgradeDefinitions();
         InitializeItemSelections();
         UpdateCostLabels();
-        ShowPurchaseTrapsTab();
+        ShowPurchaseWeaponsTab();
         UpdateButton();
 
         closeMenuAction = InputSystem.actions.FindAction("CloseMenu");

@@ -28,7 +28,15 @@ public class PowerUpScript : MonoBehaviour
         {
             powerup_pickup.Invoke();
             IncrementPowerUp();
-            movementScript.ApplyPowerUp(powerUp);
+            if (powerUp.type == PowerUpType.FibreMagnet)
+            {
+                if (DropManagerScript.Instance != null)
+                    DropManagerScript.Instance.IncreasePickupRange(powerUp.pickupRangeIncrease);
+            }
+            else
+            {
+                movementScript.ApplyPowerUp(powerUp);
+            }
             Destroy(gameObject);
         }
     }

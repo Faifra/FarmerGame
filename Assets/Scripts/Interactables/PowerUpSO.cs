@@ -6,11 +6,13 @@ public class PowerUpSO : ScriptableObject
     public string powerupname;
     public Sprite icon;
     public PowerUpType type;
+    public float pickupRangeIncrease = 3f;
 }
 
 public enum PowerUpType
 {
     SuperMegaJump,
     BluePill,
-    XtremeSpeed
+    XtremeSpeed,
+    FibreMagnet
 }

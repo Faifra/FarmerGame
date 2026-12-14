@@ -229,7 +229,12 @@ public class PickupDropScript : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, playerObject.transform.position);
 
-        if (distance <= pickupRange)
+        float effectivePickupRange = pickupRange;
+
+        if (DropManagerScript.Instance != null)
+            effectivePickupRange += DropManagerScript.Instance.GetPickupRangeBonus();
+
+        if (distance <= effectivePickupRange)
         {
             player = playerObject.transform;
             isBeingPulled = true;
