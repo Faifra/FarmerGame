@@ -98,12 +98,12 @@ MonoBehaviour:
   materialType: Material
   amount: 1
   pickupRange: 4
-  pickupSpeed: 15
+  pickupSpeed: 20
   settleTime: 0.01
   groundLayers:
     serializedVersion: 2
     m_Bits: 128
-  visualRoot: {fileID: 0}
+  visualRoot: {fileID: 2106911056037432992}
   visualGrowthMultiplier: 1
   renderDistance: 50
   renderCheckInterval: 0.5

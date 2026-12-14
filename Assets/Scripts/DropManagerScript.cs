@@ -10,6 +10,8 @@ public class DropManagerScript : MonoBehaviour
 
     private readonly List<PickupDropScript> settledPiles = new List<PickupDropScript>();
 
+    private float pickupRangeBonus;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -41,5 +43,15 @@ public class DropManagerScript : MonoBehaviour
         }
 
         settledPiles.Add(drop);
+    }
+
+    public void IncreasePickupRange(float amount)
+    {
+        pickupRangeBonus += amount;
+    }
+
+    public float GetPickupRangeBonus()
+    {
+        return pickupRangeBonus;
     }
 }
