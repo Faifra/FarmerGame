@@ -28,6 +28,9 @@ public class PlayerWeaponsScript : MonoBehaviour
     private GameObject[] primaryHotbar = new GameObject[PrimaryHotbarSize];
     private GameObject[] trapHotbar = new GameObject[TrapHotbarSize];
 
+    [Header("Primary Hotbar Order")]
+    [SerializeField] private GameObject[] primaryWeaponOrder = new GameObject[9];
+
     // Input actions for combat, hotbar switching, and slot selection.
     private InputAction attackAction;
     private InputAction weaponScrollAction;
@@ -89,8 +92,6 @@ public class PlayerWeaponsScript : MonoBehaviour
         trapPlacement = GetComponent<TrapPlacementScript>();
         grappleController = GetComponent<GrappleControllerScript>();
 
-        int nextSlot = 0;
-
         if (weapons != null)
         {
             for (int i = 0; i < weapons.Length; i++)
@@ -105,40 +106,20 @@ public class PlayerWeaponsScript : MonoBehaviour
                 if (rangedWeapon != null)
                     rangedWeapon.SetReloadManager(this);
 
-                bool isOwned = weaponOwnership != null && i < weaponOwnership.Length && weaponOwnership[i] == WeaponOwnership.Owned;
-
                 weapon.SetActive(false);
-
-                if (!isOwned)
-                    continue;
 
                 TrapBaseScript trap = weapon.GetComponent<TrapBaseScript>();
 
                 if (trap is LaunchTrapScript)
-                {
                     launchTrapWeapon = weapon;
-                }
                 else if (trap is PullTrapScript)
-                {
                     pullTrapWeapon = weapon;
-                }
                 else if (trap is BeehiveTrapScript)
-                {
                     beehiveTrapWeapon = weapon;
-                }
                 else if (trap is MagnifyingGlassTrapScript)
-                {
                     magnifyingGlassTrapWeapon = weapon;
-                }
                 else if (trap is SprinklerTrapScript)
-                {
                     sprinklerTrapWeapon = weapon;
-                }
-                else if (nextSlot < PrimaryHotbarSize)
-                {
-                    primaryHotbar[nextSlot] = weapon;
-                    nextSlot++;
-                }
             }
         }
 
@@ -148,7 +129,7 @@ public class PlayerWeaponsScript : MonoBehaviour
         trapHotbar[3] = sprinklerTrapWeapon;
         trapHotbar[4] = magnifyingGlassTrapWeapon;
 
-        SelectFirstAvailableSlot();
+        RebuildPrimaryHotbar();
     }
 
     // Processes weapon input while gameplay is active and trap placement is inactive.
@@ -169,7 +150,10 @@ public class PlayerWeaponsScript : MonoBehaviour
         {
             if (selectActions[i] != null && selectActions[i].WasPressedThisFrame())
             {
-                SelectSlot(i);
+                if (activeHotbar == 0)
+                    SelectPrimaryDisplaySlot(i);
+                else
+                    SelectSlot(i);
             }
         }
 
@@ -207,6 +191,26 @@ public class PlayerWeaponsScript : MonoBehaviour
         if (placeTrapAction != null && placeTrapAction.WasPressedThisFrame())
         {
             PlaceTrap();
+        }
+    }
+
+    // Selects a weapon using its current displayed position.
+    private void SelectPrimaryDisplaySlot(int displaySlot)
+    {
+        int currentDisplayPosition = 0;
+
+        for (int i = 0; i < primaryHotbar.Length; i++)
+        {
+            if (primaryHotbar[i] == null)
+                continue;
+
+            if (currentDisplayPosition == displaySlot)
+            {
+                SelectSlot(i);
+                return;
+            }
+
+            currentDisplayPosition++;
         }
     }
 
@@ -413,31 +417,9 @@ public class PlayerWeaponsScript : MonoBehaviour
         }
     }
 
-    // Returns the display name of a weapon or trap for the hotbar UI.
-    public string GetHotbarSlotName(int slot)
+    public bool HasWeaponInSlot(int slot)
     {
-        if (activeHotbar == 1)
-        {
-            switch (slot)
-            {
-                case 0: return "Launch Trap";
-                case 1: return "Pull Trap";
-                case 2: return "Beehive";
-                case 3: return "Sprinkler Trap";
-                case 4: return "Magnifying Glass";
-                default: return "";
-            }
-        }
-
-        if (slot < 0 || slot >= primaryHotbar.Length)
-            return "";
-
-        GameObject weapon = primaryHotbar[slot];
-
-        if (weapon == null)
-            return "";
-
-        return weapon.name;
+        return slot >= 0 && slot < primaryHotbar.Length && primaryHotbar[slot] != null;
     }
 
     // Returns the index of the currently selected hotbar slot.
@@ -631,15 +613,25 @@ public class PlayerWeaponsScript : MonoBehaviour
     public bool CanPurchaseWeapon(int weaponIndex)
     {
         if (weapons == null || weaponOwnership == null || weaponIndex < 0 || weaponIndex >= weapons.Length || weaponIndex >= weaponOwnership.Length)
+        {
             return false;
+        }
 
-        if (weapons[weaponIndex] == null)
+        GameObject weapon = weapons[weaponIndex];
+
+        if (weapon == null)
             return false;
 
         if (weaponOwnership[weaponIndex] == WeaponOwnership.Owned)
             return false;
 
-        return FindFirstEmptySlot(primaryHotbar) != -1;
+        if (primaryWeaponOrder == null ||
+            System.Array.IndexOf(primaryWeaponOrder, weapon) == -1)
+        {
+            return false;
+        }
+
+        return true;
     }
 
     public bool PurchaseWeapon(int weaponIndex)
@@ -647,13 +639,9 @@ public class PlayerWeaponsScript : MonoBehaviour
         if (!CanPurchaseWeapon(weaponIndex))
             return false;
 
-        int slot = FindFirstEmptySlot(primaryHotbar);
-
         weaponOwnership[weaponIndex] = WeaponOwnership.Owned;
-        primaryHotbar[slot] = weapons[weaponIndex];
 
-        if (activeHotbar == 0 && currentSlot == -1)
-            SelectSlot(slot);
+        RebuildPrimaryHotbar();
 
         return true;
     }
@@ -683,5 +671,60 @@ public class PlayerWeaponsScript : MonoBehaviour
 
         if (weapon != null)
             weapon.CompleteReload();
+    }
+
+    private bool IsWeaponOwned(GameObject weapon)
+    {
+        if (weapon == null || weapons == null || weaponOwnership == null)
+            return false;
+
+        for (int i = 0; i < weapons.Length && i < weaponOwnership.Length; i++)
+        {
+            if (weapons[i] == weapon)
+                return weaponOwnership[i] == WeaponOwnership.Owned;
+        }
+
+        return false;
+    }
+
+    private void RebuildPrimaryHotbar()
+    {
+        GameObject previouslySelected = null;
+
+        if (activeHotbar == 0 && currentSlot >= 0 && currentSlot < primaryHotbar.Length)
+        {
+            previouslySelected = primaryHotbar[currentSlot];
+        }
+
+        for (int i = 0; i < primaryHotbar.Length; i++)
+        {
+            GameObject weapon = i < primaryWeaponOrder.Length ? primaryWeaponOrder[i] : null;
+
+            primaryHotbar[i] = IsWeaponOwned(weapon) ? weapon : null;
+        }
+
+        if (activeHotbar != 0)
+            return;
+
+        currentSlot = -1;
+
+        if (previouslySelected != null)
+        {
+            for (int i = 0; i < primaryHotbar.Length; i++)
+            {
+                if (primaryHotbar[i] == previouslySelected)
+                {
+                    currentSlot = i;
+                    break;
+                }
+            }
+        }
+
+        DeactivateAllWeapons();
+
+        if (currentSlot >= 0)
+            primaryHotbar[currentSlot].SetActive(true);
+        else
+            SelectFirstAvailableSlot();
     }
 }
