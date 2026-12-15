@@ -122,7 +122,7 @@ MonoBehaviour:
   leafPrefab: {fileID: 304536801345134138, guid: e93f07f1dcf1d3d42b5311b011325cdb, type: 3}
   targetAltitude: 15
   altitudeBuffer: 2
-  moveSpeed: 5
+  moveSpeed: 8
   rangeToHover: 15
   wobbleSpeed: 0.5
   wobbleAmount: 0.5
@@ -154,6 +154,7 @@ MonoBehaviour:
   deathAnimDuration: 2
   isTutorial: 0
   currentHealth: 0
+  hitSoundEffects: []
 --- !u!114 &4876894897591880220
 MonoBehaviour:
   m_ObjectHideFlags: 0

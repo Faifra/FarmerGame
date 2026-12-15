@@ -57,6 +57,9 @@ public class WaveManager : MonoBehaviour
     public int CurrentWave => currentWaveIndex;
     public int EnemiesRemaining => enemiesRemaining;
 
+    public float WaveTimeRemaining => Mathf.Max(0f, waveInterval - waveTimer);
+    public float PrepTimeRemaining => Mathf.Max(0f, prepPhaseTime - prepTimer);
+
     private int currentWaveIndex; //current wave
     private int enemiesRemaining; //enemies remaining of current wave
 
