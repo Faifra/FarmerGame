@@ -5154,7 +5154,7 @@ MonoBehaviour:
   altitudeThreshold: 3
   flyingSpeed: 8
   attackRange: 15
-  chargeSpeed: 20
+  chargeSpeed: 30
   chargeCooldown: 3
   chargeDamage: 5
   bobbingHeight: 0.7
@@ -5191,7 +5191,9 @@ MonoBehaviour:
   healthFactor: 2
   animator: {fileID: 0}
   deathAnimDuration: 2
+  isTutorial: 0
   currentHealth: 0
+  hitSoundEffects: []
 --- !u!114 &7496189725551747925
 MonoBehaviour:
   m_ObjectHideFlags: 0

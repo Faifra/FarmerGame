@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.InputSystem;
+using System.Collections;
+using UnityEngine.SceneManagement;
+using UnityEngine.Rendering;
 
 public class HealthStationMenuScript : MonoBehaviour
 {
@@ -18,6 +21,9 @@ public class HealthStationMenuScript : MonoBehaviour
     [Serializable]
     public class FikaItem
     {
+        [Header("Table Preview")]
+        public GameObject tableModelPrefab;
+
         public string itemName;
         [TextArea] public string description;
         public Sprite icon;
@@ -111,6 +117,23 @@ public class HealthStationMenuScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI availableDropsText;
     [SerializeField] private Button purchaseButton;
 
+    [Header("Table Preview")]
+    [SerializeField] private Transform tableSpawnPoint;
+    [SerializeField] private float spawnRadius = 0.5f;
+    [SerializeField] private float spawnHeight = 0.5f;
+    [SerializeField] private float fadeOutDuration = 1f;
+
+    [Header("Preview Physics")]
+    [SerializeField] private Vector3 tableColliderSize = new Vector3(2f, 0.2f, 1f);
+    [SerializeField] private Vector3 tableColliderCenter = new Vector3(0f, -0.1f, 0f);
+    [SerializeField] private float previewPhysicsStep = 0.02f;
+
+    private Scene previewScene;
+    private PhysicsScene previewPhysicsScene;
+    private float physicsAccumulator;
+
+    private readonly List<List<GameObject>> spawnedItems = new List<List<GameObject>>();
+
     private readonly List<int> selectedQuantities = new List<int>();
 
     private bool menuOpen;
@@ -123,6 +146,8 @@ public class HealthStationMenuScript : MonoBehaviour
     {
         if (healthStationMenu != null)
             healthStationMenu.SetActive(false);
+
+        InitializePreviewPhysics();
 
         BuildItemCards();
         UpdateTotals();
@@ -151,6 +176,9 @@ public class HealthStationMenuScript : MonoBehaviour
 
             card.Setup(i, item.icon, item.itemName, item.description, OnQuantityChanged);
         }
+
+        while (spawnedItems.Count < items.Count)
+            spawnedItems.Add(new List<GameObject>());
     }
 
     private void OnQuantityChanged(int itemIndex, int quantity)
@@ -159,6 +187,8 @@ public class HealthStationMenuScript : MonoBehaviour
             return;
 
         selectedQuantities[itemIndex] = quantity;
+
+        UpdatePreviewItems(itemIndex, quantity);
         UpdateTotals();
     }
 
@@ -237,6 +267,7 @@ public class HealthStationMenuScript : MonoBehaviour
             ApplyItemEffect(items[i], quantity);
         }
 
+        FadeAllPreviewItems();
         BuildItemCards();
         UpdateTotals();
     }
@@ -301,10 +332,17 @@ public class HealthStationMenuScript : MonoBehaviour
             GameManagerScript.instance.SetHealthMenuOpen(true);
 
         UpdateTotals();
+
+        for (int i = 0; i < selectedQuantities.Count; i++)
+        {
+            UpdatePreviewItems(i, selectedQuantities[i]);
+        }
     }
 
     private void Update()
     {
+        SimulatePreviewPhysics();
+
         if (!menuOpen)
             return;
 
@@ -320,6 +358,16 @@ public class HealthStationMenuScript : MonoBehaviour
             return;
 
         menuOpen = false;
+
+        FadeAllPreviewItems();
+
+        for (int i = 0; i < selectedQuantities.Count; i++)
+        {
+            selectedQuantities[i] = 0;
+        }
+
+        BuildItemCards();
+        UpdateTotals();
 
         healthStationMenu.SetActive(false);
 
@@ -337,5 +385,202 @@ public class HealthStationMenuScript : MonoBehaviour
 
         if (GameManagerScript.instance != null)
             GameManagerScript.instance.SetHealthMenuOpen(false);
+    }
+
+    private void InitializePreviewPhysics()
+    {
+        CreateSceneParameters parameters = new CreateSceneParameters(LocalPhysicsMode.Physics3D);
+
+        previewScene = SceneManager.CreateScene("HealthStationPreviewPhysics", parameters);
+
+        previewPhysicsScene = previewScene.GetPhysicsScene();
+
+        GameObject tableProxy = new GameObject("PreviewTableCollider");
+
+        tableProxy.transform.SetPositionAndRotation(tableSpawnPoint.position, tableSpawnPoint.rotation);
+
+        BoxCollider tableCollider = tableProxy.AddComponent<BoxCollider>();
+        tableCollider.size = tableColliderSize;
+        tableCollider.center = tableColliderCenter;
+
+        SceneManager.MoveGameObjectToScene(tableProxy, previewScene);
+
+        GameObject floorProxy = new GameObject("PreviewFloorCollider");
+
+        floorProxy.transform.position = tableSpawnPoint.position - tableSpawnPoint.up * 1.5f;
+
+        BoxCollider floorCollider = floorProxy.AddComponent<BoxCollider>();
+
+        floorCollider.size = new Vector3(20f, 0.2f, 20f);
+
+        SceneManager.MoveGameObjectToScene(floorProxy, previewScene);
+    }
+
+    private void SimulatePreviewPhysics()
+    {
+        if (!previewPhysicsScene.IsValid())
+            return;
+
+        physicsAccumulator += Time.unscaledDeltaTime;
+
+        while (physicsAccumulator >= previewPhysicsStep)
+        {
+            previewPhysicsScene.Simulate(previewPhysicsStep);
+            physicsAccumulator -= previewPhysicsStep;
+        }
+    }
+
+    private void UpdatePreviewItems(int itemIndex, int quantity)
+    {
+        if (tableSpawnPoint == null)
+            return;
+
+        FikaItem item = items[itemIndex];
+
+        if (item.tableModelPrefab == null)
+            return;
+
+        List<GameObject> currentItems = spawnedItems[itemIndex];
+
+        while (currentItems.Count < quantity)
+        {
+            Vector2 offset = UnityEngine.Random.insideUnitCircle * spawnRadius;
+
+            Vector3 position = tableSpawnPoint.position + tableSpawnPoint.right * offset.x + tableSpawnPoint.forward * offset.y + tableSpawnPoint.up * spawnHeight;
+
+            Quaternion rotation = UnityEngine.Random.rotation;
+
+            GameObject spawned = Instantiate(item.tableModelPrefab, position, rotation);
+
+            SceneManager.MoveGameObjectToScene(spawned, previewScene);
+
+            Rigidbody rb = spawned.GetComponent<Rigidbody>();
+
+            if (rb == null)
+                rb = spawned.AddComponent<Rigidbody>();
+
+            rb.isKinematic = false;
+            rb.useGravity = true;
+            rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+            currentItems.Add(spawned);
+        }
+
+        while (currentItems.Count > quantity)
+        {
+            int lastIndex = currentItems.Count - 1;
+            GameObject removed = currentItems[lastIndex];
+
+            currentItems.RemoveAt(lastIndex);
+
+            if (removed != null)
+                StartCoroutine(FadeAndDestroy(removed));
+        }
+    }
+
+    private void EnableMaterialTransparency(Material material)
+    {
+        if (!material.HasProperty("_Surface"))
+            return;
+
+        material.SetFloat("_Surface", 1f);
+
+        material.SetFloat("_Blend", 0f);
+        material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+        material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+
+        material.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+        material.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+
+        material.SetFloat("_ZWrite", 0f);
+
+        material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        material.DisableKeyword("_ALPHATEST_ON");
+        material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+        material.DisableKeyword("_ALPHAMODULATE_ON");
+
+        material.SetOverrideTag("RenderType", "Transparent");
+        material.renderQueue = (int)RenderQueue.Transparent;
+
+        material.SetShaderPassEnabled("ShadowCaster", false);
+    }
+
+    private IEnumerator FadeAndDestroy(GameObject item)
+    {
+        if (item == null)
+            yield break;
+
+        Renderer[] renderers = item.GetComponentsInChildren<Renderer>();
+
+        List<Material> materials = new List<Material>();
+        List<Color> originalColors = new List<Color>();
+
+        foreach (Renderer renderer in renderers)
+        {
+            foreach (Material material in renderer.materials)
+            {
+                if (material == null)
+                    continue;
+
+                EnableMaterialTransparency(material);
+
+                if (material.HasProperty("_BaseColor"))
+                {
+                    materials.Add(material);
+                    originalColors.Add(material.GetColor("_BaseColor"));
+                }
+            }
+        }
+
+        float timer = 0f;
+
+        while (timer < fadeOutDuration)
+        {
+            float alpha = 1f - timer / fadeOutDuration;
+
+            for (int i = 0; i < materials.Count; i++)
+            {
+                if (materials[i] == null)
+                    continue;
+
+                Color color = originalColors[i];
+                color.a = originalColors[i].a * alpha;
+
+                materials[i].SetColor("_BaseColor", color);
+            }
+
+            timer += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        foreach (Material material in materials)
+        {
+            if (material != null)
+                Destroy(material);
+        }
+
+        Destroy(item);
+    }
+
+    private void FadeAllPreviewItems()
+    {
+        foreach (List<GameObject> itemList in spawnedItems)
+        {
+            foreach (GameObject item in itemList)
+            {
+                if (item != null)
+                    StartCoroutine(FadeAndDestroy(item));
+            }
+
+            itemList.Clear();
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (previewScene.IsValid() && previewScene.isLoaded)
+        {
+            SceneManager.UnloadSceneAsync(previewScene);
+        }
     }
 }

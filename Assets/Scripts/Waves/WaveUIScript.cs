@@ -7,9 +7,12 @@ public class WaveUIScript : MonoBehaviour
     [SerializeField] private TextMeshProUGUI waveText; //current wave
     // [SerializeField] private TextMeshProUGUI phaseText; //current phase
 
+    [SerializeField] private TextMeshProUGUI timerText;
+    [SerializeField] private float outlineWidth = 0.2f;
+
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -26,25 +29,43 @@ public class WaveUIScript : MonoBehaviour
             phaseText.text = "Current phase: Wave Phase";
         }*/
 
+        if (waveManager == null)
+            return;
 
-        waveText.text = (waveManager.CurrentWave).ToString();
-
-        if (waveManager.IsPrepPhase)
+        if (waveText != null)
         {
-            waveText.color = Color.white;
-            if(waveManager.TenSecondsLeft())
+            waveText.text = waveManager.CurrentWave.ToString();
+
+            if (waveManager.IsPrepPhase)
             {
-                waveText.outlineColor = Color.red;
+                waveText.color = Color.white;
+                waveText.outlineColor = waveManager.PrepTimeRemaining <= 10f ? Color.red : Color.white;
             }
             else
             {
-                waveText.outlineColor = Color.white;
+                waveText.color = Color.red;
+                waveText.outlineColor = Color.red;
             }
         }
-        else
+
+        if (timerText != null)
         {
-            waveText.color = Color.red;
-            waveText.outlineColor = Color.red;
+            timerText.outlineWidth = outlineWidth;
+
+            if (waveManager.IsPrepPhase)
+            {
+                timerText.text = Mathf.CeilToInt(waveManager.PrepTimeRemaining).ToString();
+
+                timerText.color = Color.white;
+                timerText.outlineColor = waveManager.PrepTimeRemaining <= 10f ? Color.red : Color.white;
+            }
+            else
+            {
+                timerText.text = Mathf.CeilToInt(waveManager.WaveTimeRemaining).ToString();
+
+                timerText.color = Color.red;
+                timerText.outlineColor = Color.red;
+            }
         }
     }
 }

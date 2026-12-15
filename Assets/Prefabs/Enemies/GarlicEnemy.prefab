@@ -334,7 +334,9 @@ MonoBehaviour:
   healthFactor: 2.5
   animator: {fileID: 0}
   deathAnimDuration: 2
+  isTutorial: 0
   currentHealth: 0
+  hitSoundEffects: []
 --- !u!114 &1199602335117415183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -357,7 +359,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 7
+  m_Speed: 15
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
