@@ -95610,6 +95610,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 168639969887691372, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
+      propertyPath: m_text
+      value: DAMMSUGARE
+      objectReference: {fileID: 0}
     - target: {fileID: 362220207683556078, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
       propertyPath: playerLook
       value: 
@@ -95626,6 +95630,12 @@ PrefabInstance:
       propertyPath: playerResources
       value: 
       objectReference: {fileID: 1109367891}
+    - target: {fileID: 417701398458341189, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
+      propertyPath: m_text
+      value: 'Dammsugare
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 656514829992566457, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -47.790863

@@ -162,6 +162,10 @@ MonoBehaviour:
   destinationArrivalDistance: 1.5
   navMeshSearchRadius: 5
   directChaseDistance: 5
+  flankDistance: 8
+  flankAngleVariation: 20
+  flankDistanceVariation: 1.5
+  animator: {fileID: 0}
   goal: {fileID: 0}
   increaseSpeedRange: 50
 --- !u!114 &2833765690499560913
@@ -216,7 +220,14 @@ MonoBehaviour:
   damageNumberAdditionalOffset: {x: 0, y: 0, z: 0}
   bodyCollider: {fileID: 0}
   enemyType: 0
+  scaleFactor: 0
+  healthFactor: 0
+  animator: {fileID: 0}
+  deathAnimDuration: 2
+  isTutorial: 0
   currentHealth: 0
+  hitSoundEffects:
+  - {fileID: 8300000, guid: 7210c611cd0244a4690f00beb7104620, type: 3}
 --- !u!54 &7750758238009210116
 Rigidbody:
   m_ObjectHideFlags: 0
