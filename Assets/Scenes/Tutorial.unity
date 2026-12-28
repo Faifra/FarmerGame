@@ -1963,67 +1963,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1001 &38872766
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1927083897}
-    m_Modifications:
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.549
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.27
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.714
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6091032920731417136, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_Name
-      value: MagnifyingGlassTrap
-      objectReference: {fileID: 0}
-    - target: {fileID: 6091032920731417136, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
 --- !u!1 &40658873
 GameObject:
   m_ObjectHideFlags: 0
@@ -5331,7 +5270,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 121168298}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: WallrunCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21976,27 +21915,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &448490164 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5765813157588543071, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-  m_PrefabInstance: {fileID: 1319078556}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &448490167 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-  m_PrefabInstance: {fileID: 1319078556}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &448490168 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -4913680310183341190, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-  m_PrefabInstance: {fileID: 1319078556}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 448490164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d270511f8d68c924f882d7247d30acb9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SprinklerTrapUpgradeScript
 --- !u!1 &452995553
 GameObject:
   m_ObjectHideFlags: 0
@@ -27738,7 +27656,7 @@ PrefabInstance:
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: traps.pullTrap
       value: 
-      objectReference: {fileID: 1269936153}
+      objectReference: {fileID: 912458521}
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: weapons.scythe
       value: 
@@ -27750,7 +27668,7 @@ PrefabInstance:
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: traps.sprinkler
       value: 
-      objectReference: {fileID: 448490168}
+      objectReference: {fileID: 604908144}
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: weapons.grapple
       value: 
@@ -27782,7 +27700,7 @@ PrefabInstance:
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: traps.magnifyingGlass
       value: 
-      objectReference: {fileID: 1518403889}
+      objectReference: {fileID: 912458517}
     - target: {fileID: 4722807284811183226, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: weapons.restorativeGas
       value: 
@@ -28946,6 +28864,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 604899145}
   m_CullTransparentMesh: 1
+--- !u!114 &604908144 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2139597319346083018, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912458515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d270511f8d68c924f882d7247d30acb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SprinklerTrapUpgradeScript
 --- !u!1 &605006973
 GameObject:
   m_ObjectHideFlags: 0
@@ -29488,7 +29417,7 @@ GameObject:
   - component: {fileID: 626758250}
   - component: {fileID: 626758249}
   - component: {fileID: 626758248}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: powerupCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36427,7 +36356,7 @@ PrefabInstance:
     - target: {fileID: 362220207683556078, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
       propertyPath: hotbarUI
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1865876946}
     - target: {fileID: 362220207683556078, guid: 0de9e50bd5c675243a308ab87956332e, type: 3}
       propertyPath: playerLook
       value: 
@@ -44876,6 +44805,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1891651282766926111, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 8159
+      objectReference: {fileID: 0}
     - target: {fileID: 2284634759156897975, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -44985,6 +44918,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1990609021}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: pullTrapPrefab
+      value: 
+      objectReference: {fileID: 912458516}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: sprinklerTrapPrefab
+      value: 
+      objectReference: {fileID: 912458515}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[0]'
       value: 
       objectReference: {fileID: 1754972852}
@@ -45027,7 +44968,7 @@ PrefabInstance:
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[10]'
       value: 
-      objectReference: {fileID: 1269936148}
+      objectReference: {fileID: 912458516}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[11]'
       value: 
@@ -45035,11 +44976,15 @@ PrefabInstance:
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[12]'
       value: 
-      objectReference: {fileID: 448490164}
+      objectReference: {fileID: 912458515}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: 'weapons.Array.data[13]'
       value: 
-      objectReference: {fileID: 1518403888}
+      objectReference: {fileID: 912458514}
+    - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+      propertyPath: magnifyingGlassTrapPrefab
+      value: 
+      objectReference: {fileID: 912458514}
     - target: {fileID: 8232513412142580331, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
       propertyPath: weaponOwnership.Array.size
       value: 14
@@ -45153,18 +45098,46 @@ PrefabInstance:
     - {fileID: 1173874783800451189, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
     - {fileID: 1508755116454740184, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
     - {fileID: 531575092330475615, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 3070602655284253759, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
-      insertIndex: 11
-      addedObject: {fileID: 1269936152}
-    - targetCorrespondingSourceObject: {fileID: 3070602655284253759, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 448490167}
-    - targetCorrespondingSourceObject: {fileID: 3070602655284253759, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1518403892}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+--- !u!1 &912458514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5082933361955246898, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &912458515 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8537190070143558127, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &912458516 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8684904303391525420, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &912458517 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6802612374522892411, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912458514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27e5c8b43e91a6241a0a7b4b41cb722e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagnifyingGlassTrapUpgradeScript
+--- !u!114 &912458521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2579017110978246070, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
+  m_PrefabInstance: {fileID: 912458513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 912458516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad7889c4684587941bc54402c8c835fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PullTrapUpgradeScript
 --- !u!1 &912795366
 GameObject:
   m_ObjectHideFlags: 0
@@ -62293,27 +62266,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1269328300}
   m_CullTransparentMesh: 1
---- !u!1 &1269936148 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1032703039311401411, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-  m_PrefabInstance: {fileID: 1715410225}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1269936152 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-  m_PrefabInstance: {fileID: 1715410225}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1269936153 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -3091547525791502759, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-  m_PrefabInstance: {fileID: 1715410225}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1269936148}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad7889c4684587941bc54402c8c835fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PullTrapUpgradeScript
 --- !u!1 &1272559582
 GameObject:
   m_ObjectHideFlags: 0
@@ -64359,72 +64311,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1318391164}
   m_CullTransparentMesh: 1
---- !u!1001 &1319078556
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1927083897}
-    m_Modifications:
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.392
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.234
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.565
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 492754315939193888, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5765813157588543071, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_Name
-      value: SprinklerTrap
-      objectReference: {fileID: 0}
-    - target: {fileID: 5765813157588543071, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8730964206436792459, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
-      propertyPath: trapUpgrades
-      value: 
-      objectReference: {fileID: 448490168}
-    m_RemovedComponents:
-    - {fileID: 0}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 7eb4c095c1b5c99459f26f9a4bb82a2c, type: 3}
 --- !u!1 &1320704440
 GameObject:
   m_ObjectHideFlags: 0
@@ -65050,6 +64936,8 @@ MonoBehaviour:
   healthIncreasePerWave: 10
   wavesPerExtraLayer: 8
   healthPerExtraLayer: 70
+  currentWaveIndex: 0
+  enemiesRemaining: 0
 --- !u!1 &1340801468
 GameObject:
   m_ObjectHideFlags: 0
@@ -74504,27 +74392,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1515547315}
   m_CullTransparentMesh: 1
---- !u!1 &1518403888 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6091032920731417136, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-  m_PrefabInstance: {fileID: 38872766}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1518403889 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5506280790430447993, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-  m_PrefabInstance: {fileID: 38872766}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1518403888}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27e5c8b43e91a6241a0a7b4b41cb722e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MagnifyingGlassTrapUpgradeScript
---- !u!4 &1518403892 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 236512756412498891, guid: f00efcad7589d0441b778bc7a2f85bff, type: 3}
-  m_PrefabInstance: {fileID: 38872766}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1521106796
 GameObject:
   m_ObjectHideFlags: 0
@@ -80897,67 +80764,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1001 &1715410225
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1927083897}
-    m_Modifications:
-    - target: {fileID: 1032703039311401411, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_Name
-      value: PullTrap
-      objectReference: {fileID: 0}
-    - target: {fileID: 1032703039311401411, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.507
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.461
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.739
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.70667607
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.024677735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.70667607
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.024677735
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
-      objectReference: {fileID: 0}
-    - target: {fileID: 2881831898219345417, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: -4
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 846ef6b237eec2d4aa246ad63f956638, type: 3}
 --- !u!1 &1718563027
 GameObject:
   m_ObjectHideFlags: 0
@@ -81796,7 +81602,7 @@ GameObject:
   - component: {fileID: 1736056351}
   - component: {fileID: 1736056350}
   - component: {fileID: 1736056349}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: wallrunPracticecanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -90280,11 +90086,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!4 &1927083897 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3070602655284253759, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
-  m_PrefabInstance: {fileID: 912458513}
-  m_PrefabAsset: {fileID: 0}
 --- !u!20 &1927083898 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 1891651282766926111, guid: 894cf2ff000b60a4bad979bec4cf7909, type: 3}
@@ -95411,7 +95212,7 @@ GameObject:
   - component: {fileID: 2065177690}
   - component: {fileID: 2065177689}
   - component: {fileID: 2065177688}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: flagCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
