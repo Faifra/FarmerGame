@@ -5193,7 +5193,8 @@ MonoBehaviour:
   deathAnimDuration: 2
   isTutorial: 0
   currentHealth: 0
-  hitSoundEffects: []
+  hitSoundEffects:
+  - {fileID: 8300000, guid: 7210c611cd0244a4690f00beb7104620, type: 3}
 --- !u!114 &7496189725551747925
 MonoBehaviour:
   m_ObjectHideFlags: 0
