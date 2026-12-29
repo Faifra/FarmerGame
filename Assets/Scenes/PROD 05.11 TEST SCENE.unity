@@ -60278,7 +60278,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -88.999985}
+  m_AnchoredPosition: {x: 0, y: -89}
   m_SizeDelta: {x: 0, y: -178}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313740150
@@ -96846,6 +96846,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5070910605337920509, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6017546073051060136, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: healthStationMenu
       value: 
@@ -96908,6 +96912,8 @@ PrefabInstance:
     - {fileID: 4461117625577898769, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     - {fileID: 8892946807598240313, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     - {fileID: 8030856221181517215, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+    - {fileID: 7268499322030393074, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+    - {fileID: 1894153341721653454, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 1500842150336309545, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       insertIndex: -1
