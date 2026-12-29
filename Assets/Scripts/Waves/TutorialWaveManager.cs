@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -41,8 +42,8 @@ public class TutorialWaveManager : MonoBehaviour
     public int CurrentWave => currentWaveIndex;
     public int EnemiesRemaining => enemiesRemaining;
 
-    private int currentWaveIndex; //current wave
-    private int enemiesRemaining; //enemies remaining of current wave
+    [SerializeField] private int currentWaveIndex; //current wave
+    [SerializeField] private int enemiesRemaining; //enemies remaining of current wave
 
     private void Update()
     {
