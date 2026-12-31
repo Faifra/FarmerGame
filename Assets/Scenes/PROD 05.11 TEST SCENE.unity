@@ -96878,6 +96878,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 8975492086203649253}
+    - target: {fileID: 7017298322513183277, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
+      propertyPath: m_Lightmapping
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7216160372256504650, guid: cc666d09dc39bf842bd553c2d647fa05, type: 3}
       propertyPath: pauseMenu
       value: 
