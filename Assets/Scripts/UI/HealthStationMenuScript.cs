@@ -101,6 +101,10 @@ public class HealthStationMenuScript : MonoBehaviour
             effectDuration = 10f
         }};
 
+    [Header("Cameras")]
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera stationCamera;
+
     [Header("Player")]
     [SerializeField] private PlayerResourceScript playerResources;
     [SerializeField] private PlayerLookScript playerLook;
@@ -313,6 +317,7 @@ public class HealthStationMenuScript : MonoBehaviour
             return;
 
         menuOpen = true;
+        SwitchCamera(true);
 
         healthStationMenu.SetActive(true);
 
@@ -358,6 +363,7 @@ public class HealthStationMenuScript : MonoBehaviour
             return;
 
         menuOpen = false;
+        SwitchCamera(false);
 
         FadeAllPreviewItems();
 
@@ -385,6 +391,12 @@ public class HealthStationMenuScript : MonoBehaviour
 
         if (GameManagerScript.instance != null)
             GameManagerScript.instance.SetHealthMenuOpen(false);
+    }
+
+    private void SwitchCamera (bool stationOpen)
+    {
+        playerCamera.enabled = !stationOpen;
+        stationCamera.enabled = stationOpen;
     }
 
     private void InitializePreviewPhysics()

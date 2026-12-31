@@ -132,6 +132,10 @@ public class UpgradeMenuScript : MonoBehaviour
     [Header("Tabs")]
     [SerializeField] private TabUI tabs = new TabUI();
 
+    [Header("Cameras")]
+    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera workbenchCamera;
+
     // --------------------------------------------------
     // PLAYER REFERENCES
     // --------------------------------------------------
@@ -518,6 +522,7 @@ public class UpgradeMenuScript : MonoBehaviour
             return;
 
         menuOpen = true;
+        SwitchCamera(true);
         SetMenuState(true);
         UpdateButton();
     }
@@ -537,9 +542,15 @@ public class UpgradeMenuScript : MonoBehaviour
     {
         if (!menuOpen)
             return;
-
         menuOpen = false;
+        SwitchCamera(false);
         SetMenuState(false);
+    }
+
+    private void SwitchCamera(bool workbenchOpen)
+    {
+        playerCamera.enabled = !workbenchOpen;
+        workbenchCamera.enabled = workbenchOpen;
     }
 
     private void SetMenuState(bool isOpen)
