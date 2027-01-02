@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 473428549332433179}
   - component: {fileID: 7134990685502454285}
+  - component: {fileID: -6078620094103382897}
   m_Layer: 0
   m_Name: FixedTree6
   m_TagString: Untagged
@@ -27,7 +28,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 460.22, y: 13.03, z: 551.74}
-  m_LocalScale: {x: 4.014745, y: 4.014745, z: 4.014745}
+  m_LocalScale: {x: 5.434359, y: 5.434359, z: 5.434359}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3587823664865091323}
@@ -58,6 +59,29 @@ LODGroup:
     fadeTransitionWidth: 0
     renderers: []
   m_Enabled: 1
+--- !u!136 &-6078620094103382897
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2342954540736473308}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &5487330017705223469
 GameObject:
   m_ObjectHideFlags: 0
